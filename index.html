@@ -2143,67 +2143,615 @@
     <section class="content-section" id="projects">
 
       <div class="section-head reveal">
-        <div class="section-label">Selected Projects</div>
-        <h2>Analytics built for<br><span style="color:var(--cyan)">business decisions.</span></h2>
+
+        <div class="section-label">
+          Selected Projects
+        </div>
+
+        <h2>
+          Built for<br>
+          <span style="color:var(--cyan)">real-world analytics.</span>
+        </h2>
+
         <p class="section-intro">
-          Two end-to-end analytics platforms, supported by additional BI and cloud analytics work.
-          Dataset figures and financial impact shown for simulated projects are explicitly identified as simulated.
+          End-to-end projects covering ETL, SQL, analytics, dashboards,
+          data validation, machine learning and business intelligence.
         </p>
+
       </div>
+
 
       <div class="projects-grid">
 
-        <article class="project-card featured reveal">
-          <div class="project-glow glow-purple"></div>
-          <div class="project-top">
-            <div class="project-icon icon-purple">📦</div>
-            <div class="project-links">
-              <a href="https://github.com/ayazcse/SupplyIQ" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
-            </div>
-          </div>
-          <span class="featured-badge">★ Featured Project</span>
-          <div class="project-title">SupplyIQ — Supply Chain Risk &amp; Decision Intelligence Platform</div>
-          <div class="project-metric">170K+ orders · 60 suppliers · 120 SKUs · 22 warehouses</div>
-          <div class="project-desc">
-            Built a SQL analytics layer over a simulated supply-chain dataset, writing 22 business queries
-            with CTEs and window functions for OTIF, inventory turnover and demand trends. Designed a
-            6-page Power BI star-schema dashboard with DAX supplier-risk and inventory KPIs, backed by a
-            14-rule data-quality engine scoring 99.9% on cleaned data. Added LightGBM demand forecasting
-            and a business-impact calculator estimating ₹238M+ in simulated annual risk exposure and
-            ₹95M in addressable savings.
-          </div>
-          <div class="tech-stack">
-            <span class="tech blue">Python</span><span class="tech">SQL</span>
-            <span class="tech">PostgreSQL</span><span class="tech cyan">Power BI</span>
-            <span class="tech orange">LightGBM</span><span class="tech blue">FastAPI</span>
-          </div>
-        </article>
+
+        <!-- =================================================
+             ELECTIONSCOPE
+        ================================================== -->
 
         <article class="project-card featured reveal">
+
           <div class="project-glow glow-cyan"></div>
+
           <div class="project-top">
-            <div class="project-icon icon-cyan">🏭</div>
-            <div class="project-links">
-              <a href="https://github.com/ayazcse/maintainiq" target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>
+
+            <div class="project-icon icon-cyan">
+              🗳️
             </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/ElectionScope-India"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://election-scope-india.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live Demo ↗
+              </a>
+
+            </div>
+
           </div>
-          <span class="featured-badge">★ Featured Project</span>
-          <div class="project-title">MaintainIQ — Predictive Maintenance Analytics</div>
-          <div class="project-metric">300 machines · 4 plants · 1.24M+ validated rows</div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            ElectionScope India — Electoral Roll Changes,
+            Election Data & Evidence Intelligence
+          </div>
+
+
+          <div class="project-metric">
+            29 cited public sources · 5-stage Python ETL · SQL analysis
+          </div>
+
+
           <div class="project-desc">
-            Built a SQL analytics layer with 27 queries using CTEs, window functions and rolling aggregates
-            over a simulated 300-machine, 4-plant dataset; validated 1.24M rows against a live PostgreSQL 16
-            instance. Performed EDA and statistical analysis including hypothesis tests, confidence intervals
-            and SPC limits. Produced Power BI star-schema exports and DAX measures for plant-health and
-            maintenance-priority reporting, supported by a SHAP-based failure-risk model and 56 automated tests.
+            Evidence-driven data analytics investigation of India's
+            electoral rolls, election results and public claims.
+            Built a real 5-stage Python ETL pipeline
+            (ingest → clean → validate → analyze → export) and
+            SQL analysis scripts tested against SQLite.
+            Source-cited dashboards cover Delhi, Bihar and West Bengal,
+            a forward-looking Uttar Pradesh scenario monitor and a
+            claims & evidence timeline with explicit confidence levels.
           </div>
+
+
           <div class="tech-stack">
-            <span class="tech blue">Python</span><span class="tech">SQL</span>
-            <span class="tech">PostgreSQL</span><span class="tech cyan">Power BI</span>
-            <span class="tech orange">Statistics</span><span class="tech blue">SHAP</span>
+
+            <span class="tech blue">Python</span>
+            <span class="tech">SQL</span>
+            <span class="tech cyan">SQLite</span>
+            <span class="tech orange">Data Validation</span>
+            <span class="tech blue">ETL Pipeline</span>
+            <span class="tech">Visualization</span>
+
           </div>
+
         </article>
 
+
+        <!-- =================================================
+             CONSTANTINOPLE
+        ================================================== -->
+
+        <article class="project-card featured reveal">
+
+          <div class="project-glow glow-orange"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-orange">
+              🏛️
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/constantinople-1453"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://constantinople-1453.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            Constantinople 1453 — Data-Driven Analysis
+            of the Fall, Transformation & Legacy
+          </div>
+
+
+          <div class="project-metric">
+            13 curated datasets · 45 cited sources · 10-page dashboard
+          </div>
+
+
+          <div class="project-desc">
+            Evidence-driven historical analytics project built from
+            hand-curated source data. Designed a reproducible Python
+            pipeline for loading, cleaning, validation, transformation
+            and export, then built a 10-page React dashboard covering
+            campaign timelines, geography, defensive systems and
+            before-vs-after analysis.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">Pandas</span>
+            <span class="tech orange">React</span>
+            <span class="tech cyan">Visualization</span>
+            <span class="tech blue">Validation</span>
+            <span class="tech">Analytics</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             CONTROVERSY ANALYTICS
+        ================================================== -->
+
+        <article class="project-card featured reveal">
+
+          <div class="project-glow glow-purple"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-purple">
+              📊
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/controversy-analytics"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://controversy-analytics-ll789uaxfywdpbu3elrqd2.streamlit.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            Controversy Analytics — Does Controversy Pay?
+          </div>
+
+
+          <div class="project-metric">
+            Event-study analytics · Engagement · Search interest · Sentiment
+          </div>
+
+
+          <div class="project-desc">
+            A multi-source event study analyzing whether viral controversies
+            translate into measurable changes in audience attention,
+            engagement, search interest and online sentiment. Built an
+            analytical workflow using synthetic event data, event-impact
+            scoring, anomaly detection, lag analysis and sentiment-based
+            insights, with an interactive Streamlit dashboard for exploration.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">Pandas</span>
+            <span class="tech cyan">Streamlit</span>
+            <span class="tech orange">NLP</span>
+            <span class="tech blue">VADER</span>
+            <span class="tech">Plotly</span>
+            <span class="tech cyan">DuckDB</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             MAINTAINIQ
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-cyan"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-cyan">
+              🏭
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/maintainiq"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://www.linkedin.com/posts/activity-7505943787240779776-Q2dl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                LinkedIn ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            MaintainIQ — AI-Powered Predictive
+            Maintenance & Operations Intelligence
+          </div>
+
+
+          <div class="project-metric">
+            876K+ sensor readings · PostgreSQL · ROC-AUC 0.66
+          </div>
+
+
+          <div class="project-desc">
+            End-to-end predictive maintenance platform for a simulated
+            300-machine, 4-plant manufacturer. Built a PostgreSQL
+            warehouse, 27 SQL analytics queries, ML failure prediction
+            with SHAP explainability, anomaly detection and a grounded
+            GenAI analyst surfaced through FastAPI, Streamlit and
+            Power BI.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">PostgreSQL</span>
+            <span class="tech orange">XGBoost</span>
+            <span class="tech cyan">SHAP</span>
+            <span class="tech blue">FastAPI</span>
+            <span class="tech">GenAI</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             SUPPLYIQ
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-purple"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-purple">
+              🧠
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/SupplyIQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://www.linkedin.com/posts/activity-7504591145503666176-nSGa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                LinkedIn ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            SupplyIQ — AI-Powered Supply
+            Chain Risk Intelligence Platform
+          </div>
+
+
+          <div class="project-metric">
+            170K+ orders · 4 ML models · grounded GenAI analyst
+          </div>
+
+
+          <div class="project-desc">
+            End-to-end platform simulating a mid-size supply chain
+            with 60 suppliers, 120 SKUs and 3 years of data.
+            Includes validated ETL, 22 advanced SQL queries,
+            demand forecasting, stockout and supplier risk scoring,
+            anomaly detection and retrieval-grounded AI analysis.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">SQL</span>
+            <span class="tech orange">LightGBM</span>
+            <span class="tech cyan">Power BI</span>
+            <span class="tech blue">FastAPI</span>
+            <span class="tech">GenAI</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             UPI
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-cyan"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-cyan">
+              💳
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/UPI-Payment-Analytics-Fraud-Insights-Dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://drive.google.com/drive/folders/16brccllpjN_CdqrywM9jAk0mGKu5bzBE?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            UPI Payment Analytics &
+            Fraud Insights Dashboard
+          </div>
+
+
+          <div class="project-metric">
+            80K+ transactions · 12 categories · 23% late-night signal
+          </div>
+
+
+          <div class="project-desc">
+            Processed 80,000+ UPI transactions across 12 payment
+            categories. Used SQL window functions to detect anomalous
+            patterns and built an interactive Power BI dashboard
+            with DAX time-intelligence measures for high-risk
+            merchant clusters.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">SQL</span>
+            <span class="tech cyan">Power BI</span>
+            <span class="tech orange">DAX</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             JOB MARKET
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-orange"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-orange">
+              💼
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/LinkedIn-Job-Market-Intelligence-Dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://drive.google.com/drive/folders/1oA4B7Rg1gjLexs0SJm0RMyvCrWP9CJYP?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            LinkedIn Job Market
+            Intelligence Dashboard
+          </div>
+
+
+          <div class="project-metric">
+            15K+ job postings · 10 sectors · skill demand analysis
+          </div>
+
+
+          <div class="project-desc">
+            Collected and cleaned 15,000+ job postings across
+            10 sectors. SQL aggregations surfaced skill demand
+            trends and experience-level distributions, visualized
+            through a Tableau dashboard covering hiring velocity
+            and remote-vs-onsite ratios.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">Pandas</span>
+            <span class="tech">SQL</span>
+            <span class="tech cyan">Tableau</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             FOOD DELIVERY
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-purple"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-purple">
+              🍕
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/Food-Delivery-Business-Intelligence-Dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://drive.google.com/drive/folders/1RUghyfgF-bcbkXwO3tMBtN8wDK8ZLEE_?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            Food Delivery Business
+            Intelligence Dashboard
+          </div>
+
+
+          <div class="project-metric">
+            60K+ orders · 8 cities · operational KPI analysis
+          </div>
+
+
+          <div class="project-desc">
+            Analyzed 60,000+ delivery orders using SQL and Power
+            Query ETL pipelines across 8 cities. Tracked order
+            fulfillment, average delivery time and revenue per
+            zone while identifying peak-hour demand spikes and
+            cancellation root causes.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech">SQL</span>
+            <span class="tech cyan">Power BI</span>
+            <span class="tech orange">Power Query</span>
+            <span class="tech blue">Excel</span>
+
+          </div>
+
+        </article>
+
+      
         <article class="project-card reveal">
           <div class="project-glow glow-orange"></div>
           <div class="project-top"><div class="project-icon icon-orange">📊</div></div>
@@ -2225,7 +2773,7 @@
           <div class="project-title">AWS Cloud Analytics</div>
           <div class="project-metric">Cloud storage · Serverless querying · ETL</div>
           <div class="project-desc">
-            Created a basic cloud analytics workflow using Amazon S3 for dataset storage,
+            Created a cloud analytics workflow using Amazon S3 for dataset storage,
             AWS Glue for data cataloging and ETL, and Amazon Athena with SQL for querying
             and analysis.
           </div>
@@ -2236,7 +2784,9 @@
         </article>
 
       </div>
+
     </section>
+
 
     <hr class="divider">
 
