@@ -1425,6 +1425,16 @@
       color: var(--text);
     }
 
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:radial-gradient(ellipse at 18% 16%,rgba(124,106,247,.17),transparent 34%),radial-gradient(ellipse at 82% 48%,rgba(77,217,172,.10),transparent 32%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,52px 52px,52px 52px;mask-image:linear-gradient(to bottom,black,transparent 88%);}
+    .project-card,.experience-card,.skill-card,.credential,.contact-box{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+    .project-card{isolation:isolate}.project-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(125deg,rgba(124,106,247,.07),transparent 42%,rgba(77,217,172,.045));transition:opacity .35s ease}.project-card:hover::after{opacity:1}
+    .project-card .dashboard-preview{transition:transform .35s ease,border-color .35s ease}.project-card:hover .dashboard-preview{transform:translateY(-2px);border-color:rgba(124,106,247,.28)}
+    .skill-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}.skill-card:hover{transform:translateY(-5px);border-color:rgba(124,106,247,.32);box-shadow:0 18px 42px rgba(0,0,0,.2)}
+    .dashboard-preview{min-width:0}.dashboard-kpi strong{overflow:hidden;text-overflow:ellipsis}.dashboard-chart{min-width:0}
+    @media(max-width:700px){.project-card{min-height:0;padding:1.25rem}.experience-card{padding:1.25rem}.dashboard-preview{padding:.72rem}.dashboard-preview-title{font-size:.61rem}.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-lower{grid-template-columns:1fr}.skills-grid{grid-template-columns:1fr}.skill-card{padding:1.2rem}.project-links{width:100%}.project-top{flex-wrap:wrap}.experience-top{gap:.6rem}}
+    @media(max-width:390px){.dashboard-kpi{padding:.48rem .4rem}.dashboard-kpi strong{font-size:.7rem}.dashboard-kpi span{font-size:.49rem}.dashboard-preview{margin-left:-.15rem;margin-right:-.15rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
     /* =========================================================
        SCROLL REVEAL
     ========================================================= */
@@ -2082,7 +2092,7 @@
 
           <p class="hero-subtitle">
             I'm <strong>Ayaz Alam</strong>, an early-career Data Analyst with
-            <strong>2+ years of independent, project-based analytics experience and three internships</strong>.
+            <strong>2+ years of hands-on analytics experience through internships and independent projects</strong>.
             I use SQL, Python, Power BI, Excel and PostgreSQL to build reliable data workflows,
             develop KPI dashboards and translate complex datasets into business insights.
           </p>
@@ -2439,6 +2449,11 @@
           <div class="project-metric">
             29 cited public sources · 5-stage Python ETL · SQL analysis
           </div>
+<div class="dashboard-preview" aria-label="Conceptual ELECTION DATA EXPLORER project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">ELECTION DATA EXPLORER</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Roll changes</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>District trends</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Source coverage</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Evidence checks</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars cyan"><i style="--bar:35%"></i><i style="--bar:62%"></i><i style="--bar:51%"></i><i style="--bar:82%"></i><i style="--bar:61%"></i><i style="--bar:91%"></i><i style="--bar:57%"></i><i style="--bar:86%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Roll changes</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>District trends</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Source coverage</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
 
 
           <div class="project-desc">
@@ -2518,6 +2533,11 @@
           <div class="project-metric">
             13 curated datasets · 45 cited sources · 10-page dashboard
           </div>
+<div class="dashboard-preview" aria-label="Conceptual HISTORICAL DATA ATLAS project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">HISTORICAL DATA ATLAS</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Timeline</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Territorial change</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Source analysis</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Key events</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars orange"><i style="--bar:42%"></i><i style="--bar:69%"></i><i style="--bar:45%"></i><i style="--bar:76%"></i><i style="--bar:68%"></i><i style="--bar:98%"></i><i style="--bar:51%"></i><i style="--bar:80%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Timeline</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Territorial change</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Source analysis</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
 
 
           <div class="project-desc">
@@ -2594,6 +2614,11 @@
           <div class="project-metric">
             Event-study analytics · Engagement · Search interest · Sentiment
           </div>
+<div class="dashboard-preview" aria-label="Conceptual CONTROVERSY RESEARCH LAB project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">CONTROVERSY RESEARCH LAB</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Engagement</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Search interest</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Sentiment</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Event windows</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars purple"><i style="--bar:36%"></i><i style="--bar:63%"></i><i style="--bar:52%"></i><i style="--bar:83%"></i><i style="--bar:62%"></i><i style="--bar:92%"></i><i style="--bar:58%"></i><i style="--bar:87%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Engagement</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Search interest</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Sentiment</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
 
 
           <div class="project-desc">
@@ -2829,6 +2854,11 @@
           <div class="project-metric">
             80K+ transactions · 12 categories · 23% late-night signal
           </div>
+<div class="dashboard-preview" aria-label="Conceptual UPI FRAUD MONITOR project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">UPI FRAUD MONITOR</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Transaction flow</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Risk signals</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Time patterns</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Category mix</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars purple"><i style="--bar:44%"></i><i style="--bar:58%"></i><i style="--bar:47%"></i><i style="--bar:78%"></i><i style="--bar:70%"></i><i style="--bar:100%"></i><i style="--bar:53%"></i><i style="--bar:82%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Transaction flow</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Risk signals</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Time patterns</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
 
 
           <div class="project-desc">
@@ -2898,6 +2928,11 @@
           <div class="project-metric">
             15K+ job postings · 10 sectors · skill demand analysis
           </div>
+<div class="dashboard-preview" aria-label="Conceptual JOB MARKET INTELLIGENCE project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">JOB MARKET INTELLIGENCE</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Role demand</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Skill frequency</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Hiring trends</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Sector mix</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars cyan"><i style="--bar:38%"></i><i style="--bar:65%"></i><i style="--bar:54%"></i><i style="--bar:72%"></i><i style="--bar:64%"></i><i style="--bar:94%"></i><i style="--bar:60%"></i><i style="--bar:89%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Role demand</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Skill frequency</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Hiring trends</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
 
 
           <div class="project-desc">
@@ -2967,6 +3002,11 @@
           <div class="project-metric">
             60K+ orders · 8 cities · operational KPI analysis
           </div>
+<div class="dashboard-preview" aria-label="Conceptual FOOD DELIVERY ANALYTICS project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">FOOD DELIVERY ANALYTICS</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Order trends</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>City performance</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Delivery time</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Revenue mix</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars orange"><i style="--bar:45%"></i><i style="--bar:59%"></i><i style="--bar:48%"></i><i style="--bar:79%"></i><i style="--bar:71%"></i><i style="--bar:88%"></i><i style="--bar:54%"></i><i style="--bar:83%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Order trends</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>City performance</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Delivery time</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
 
 
           <div class="project-desc">
@@ -2995,6 +3035,11 @@
           <div class="project-top"><div class="project-icon icon-orange">📊</div></div>
           <div class="project-title">Sales Performance &amp; BI Dashboard</div>
           <div class="project-metric">Employee · Region · Product KPI reporting</div>
+<div class="dashboard-preview" aria-label="Conceptual SALES PERFORMANCE project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">SALES PERFORMANCE</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Revenue trend</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Product mix</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Regional sales</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Target tracking</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars purple"><i style="--bar:39%"></i><i style="--bar:66%"></i><i style="--bar:55%"></i><i style="--bar:73%"></i><i style="--bar:65%"></i><i style="--bar:95%"></i><i style="--bar:61%"></i><i style="--bar:77%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Revenue trend</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Product mix</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Regional sales</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
           <div class="project-desc">
             Built a business intelligence dashboard using Excel, Power BI and SQL to report
             employee-wise, region-wise and product-wise KPIs, track performance trends and
@@ -3010,6 +3055,11 @@
           <div class="project-top"><div class="project-icon icon-purple">☁️</div></div>
           <div class="project-title">AWS Cloud Analytics</div>
           <div class="project-metric">Cloud storage · Serverless querying · ETL</div>
+<div class="dashboard-preview" aria-label="Conceptual AWS CLOUD ANALYTICS project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">AWS CLOUD ANALYTICS</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Data pipeline</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Storage layer</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Query activity</span></div><div class="dashboard-kpi"><strong>Review</strong><span>ETL workflow</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars cyan"><i style="--bar:46%"></i><i style="--bar:60%"></i><i style="--bar:49%"></i><i style="--bar:80%"></i><i style="--bar:72%"></i><i style="--bar:89%"></i><i style="--bar:55%"></i><i style="--bar:84%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Data pipeline</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Storage layer</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Query activity</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
           <div class="project-desc">
             Created a cloud analytics workflow using Amazon S3 for dataset storage,
             AWS Glue for data cataloging and ETL, and Amazon Athena with SQL for querying
@@ -3213,41 +3263,11 @@
       </div>
 
       <div class="skills-grid">
-        <div class="skill-card reveal">
-          <div class="skill-card-title">Programming &amp; Query</div>
-          <div class="skill-list">
-            <div class="skill"><span class="skill-dot purple-dot"></span>Python — Pandas, NumPy</div>
-            <div class="skill"><span class="skill-dot purple-dot"></span>SQL — Joins, CTEs, Window Functions</div>
-            <div class="skill"><span class="skill-dot purple-dot"></span>Microsoft Excel — Pivot Tables, VBA</div>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-card-title">BI &amp; Visualization</div>
-          <div class="skill-list">
-            <div class="skill"><span class="skill-dot cyan-dot"></span>Power BI &amp; DAX</div>
-            <div class="skill"><span class="skill-dot cyan-dot"></span>Power Query</div>
-            <div class="skill"><span class="skill-dot cyan-dot"></span>Tableau</div>
-            <div class="skill"><span class="skill-dot cyan-dot"></span>Data Modeling</div>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-card-title">Databases &amp; Cloud</div>
-          <div class="skill-list">
-            <div class="skill"><span class="skill-dot orange-dot"></span>PostgreSQL</div>
-            <div class="skill"><span class="skill-dot orange-dot"></span>MySQL &amp; SQLite</div>
-            <div class="skill"><span class="skill-dot orange-dot"></span>AWS — S3, Athena, Glue, IAM, Redshift</div>
-          </div>
-        </div>
-        <div class="skill-card reveal">
-          <div class="skill-card-title">Analytics &amp; Tools</div>
-          <div class="skill-list">
-            <div class="skill"><span class="skill-dot purple-dot"></span>EDA &amp; Statistical Analysis</div>
-            <div class="skill"><span class="skill-dot purple-dot"></span>Data Cleaning &amp; Validation</div>
-            <div class="skill"><span class="skill-dot purple-dot"></span>ETL &amp; KPI Reporting</div>
-            <div class="skill"><span class="skill-dot purple-dot"></span>Git, GitHub &amp; Jupyter</div>
-            <div class="skill"><span class="skill-dot purple-dot"></span>FastAPI &amp; Streamlit</div>
-          </div>
-        </div>
+        <div class="skill-card reveal"><div class="skill-card-title">Programming &amp; Data Wrangling</div><div class="skill-list"><div class="skill"><span class="skill-dot purple-dot"></span>Python — Pandas, NumPy</div><div class="skill"><span class="skill-dot purple-dot"></span>SQL — Joins, CTEs, Window Functions</div><div class="skill"><span class="skill-dot purple-dot"></span>Microsoft Excel — Pivot Tables, Lookup Functions</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Business Intelligence</div><div class="skill-list"><div class="skill"><span class="skill-dot cyan-dot"></span>Power BI — DAX, Power Query</div><div class="skill"><span class="skill-dot cyan-dot"></span>Tableau</div><div class="skill"><span class="skill-dot cyan-dot"></span>Data Modelling &amp; KPI Design</div><div class="skill"><span class="skill-dot cyan-dot"></span>Dashboard Design &amp; Reporting</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Databases &amp; Cloud</div><div class="skill-list"><div class="skill"><span class="skill-dot orange-dot"></span>PostgreSQL, MySQL &amp; SQLite</div><div class="skill"><span class="skill-dot orange-dot"></span>AWS — S3, Athena, Glue, IAM, Redshift</div><div class="skill"><span class="skill-dot orange-dot"></span>Relational Data Modelling</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Analytics &amp; Statistics</div><div class="skill-list"><div class="skill"><span class="skill-dot purple-dot"></span>Exploratory Data Analysis</div><div class="skill"><span class="skill-dot purple-dot"></span>Statistical Analysis &amp; Hypothesis Testing</div><div class="skill"><span class="skill-dot purple-dot"></span>Data Cleaning, Validation &amp; QA</div><div class="skill"><span class="skill-dot purple-dot"></span>Trend, Cohort &amp; Root-Cause Analysis</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Engineering &amp; Workflow</div><div class="skill-list"><div class="skill"><span class="skill-dot cyan-dot"></span>ETL &amp; Data Pipelines</div><div class="skill"><span class="skill-dot cyan-dot"></span>Git, GitHub &amp; Jupyter</div><div class="skill"><span class="skill-dot cyan-dot"></span>FastAPI &amp; Streamlit</div><div class="skill"><span class="skill-dot cyan-dot"></span>Machine Learning — Scikit-learn, XGBoost</div></div></div>
       </div>
     </section>
 
