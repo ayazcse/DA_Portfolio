@@ -818,6 +818,41 @@
     }
 
     /* =========================================================
+       EXPERIENCE METRICS + DASHBOARD SHOWCASES
+    ========================================================= */
+
+    .experience-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; margin:0 0 1.25rem; }
+    .experience-stat { padding:.8rem .9rem; border:1px solid rgba(124,106,247,.16); border-radius:12px; background:linear-gradient(145deg,rgba(124,106,247,.075),rgba(255,255,255,.012)); min-width:0; }
+    .experience-stat strong { display:block; color:var(--text); font:700 1.18rem "Syne",sans-serif; letter-spacing:-.03em; }
+    .experience-stat span { display:block; margin-top:.12rem; color:var(--muted); font-size:.64rem; line-height:1.35; }
+    .experience-tools { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:1.1rem; }
+    .experience-tools span { padding:.24rem .58rem; border-radius:100px; border:1px solid var(--border); background:rgba(255,255,255,.025); color:#c5c2d0; font-size:.64rem; font-weight:600; }
+
+    .dashboard-preview { position:relative; z-index:2; margin:.2rem 0 1.15rem; padding:.9rem; border:1px solid rgba(255,255,255,.1); border-radius:14px; background:linear-gradient(145deg,rgba(8,12,20,.96),rgba(18,20,32,.94)); box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.18); overflow:hidden; }
+    .dashboard-preview-head { display:flex; justify-content:space-between; align-items:center; gap:.7rem; margin-bottom:.8rem; }
+    .dashboard-preview-title { color:#e9e7f2; font:700 .68rem "Syne",sans-serif; letter-spacing:.02em; }
+    .dashboard-preview-tag { color:var(--cyan); font-size:.55rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; white-space:nowrap; }
+    .dashboard-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; }
+    .dashboard-kpi { padding:.55rem .5rem; border-radius:8px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.055); min-width:0; }
+    .dashboard-kpi strong { display:block; color:#f3f1fb; font:700 .78rem "Syne",sans-serif; white-space:nowrap; }
+    .dashboard-kpi span { display:block; color:#9293a5; font-size:.52rem; line-height:1.3; margin-top:.12rem; }
+    .dashboard-lower { display:grid; grid-template-columns:1.1fr .9fr; gap:.6rem; margin-top:.65rem; }
+    .dashboard-chart { min-height:88px; padding:.55rem .6rem; border-radius:9px; background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.05); }
+    .dashboard-chart-label { color:#a6a7b8; font-size:.55rem; margin-bottom:.55rem; }
+    .dashboard-bars { height:48px; display:flex; align-items:end; gap:6px; padding:0 3px; border-bottom:1px solid rgba(255,255,255,.1); background:repeating-linear-gradient(to bottom,transparent 0 15px,rgba(255,255,255,.045) 16px); }
+    .dashboard-bars i { display:block; flex:1; min-width:5px; height:var(--bar); border-radius:4px 4px 0 0; background:linear-gradient(180deg,var(--cyan),rgba(77,217,172,.25)); }
+    .dashboard-bars.purple i { background:linear-gradient(180deg,#a99ef9,rgba(124,106,247,.24)); }
+    .dashboard-bars.orange i { background:linear-gradient(180deg,#f7a27f,rgba(247,145,106,.22)); }
+    .dashboard-legend { display:flex; justify-content:space-between; color:#73778b; font-size:.48rem; margin-top:.28rem; }
+    .dashboard-list { display:grid; gap:.42rem; }
+    .dashboard-list-row { display:flex; justify-content:space-between; align-items:center; gap:.3rem; color:#b8b9c8; font-size:.53rem; }
+    .dashboard-list-row b { color:#e9e8f2; font-size:.56rem; }
+    .dashboard-progress { height:4px; margin-top:.2rem; border-radius:10px; background:rgba(255,255,255,.08); overflow:hidden; }
+    .dashboard-progress i { display:block; height:100%; width:var(--progress); border-radius:inherit; background:linear-gradient(90deg,var(--purple),var(--cyan)); }
+    .project-note { position:relative; z-index:2; margin-top:.95rem; padding:.65rem .75rem; border-left:2px solid var(--cyan); border-radius:0 8px 8px 0; background:rgba(77,217,172,.055); color:#b7c9c5; font-size:.68rem; line-height:1.5; }
+    .project-note strong { color:var(--cyan); }
+
+    /* =========================================================
        PROJECTS
     ========================================================= */
 
@@ -1535,6 +1570,15 @@
     }
 
     @media (max-width: 620px) {
+      .experience-stats { gap:.4rem; }
+      .experience-stat { padding:.65rem .55rem; }
+      .experience-stat strong { font-size:1rem; }
+      .experience-stat span { font-size:.58rem; }
+      .dashboard-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .dashboard-lower { grid-template-columns:1fr; }
+    }
+
+    @media (max-width: 620px) {
 
       body {
         font-size: 15px;
@@ -2037,10 +2081,10 @@
           </h1>
 
           <p class="hero-subtitle">
-            I'm <strong>Ayaz Alam</strong>, a B.Tech Computer Science graduate with
-            <strong>1+ year of hands-on data analytics experience across three internships</strong>.
-            I work with SQL, Python, Power BI, Excel and PostgreSQL to clean data,
-            build KPI dashboards and turn business questions into decision-ready insights.
+            I'm <strong>Ayaz Alam</strong>, an early-career Data Analyst with
+            <strong>2+ years of independent, project-based analytics experience and three internships</strong>.
+            I use SQL, Python, Power BI, Excel and PostgreSQL to build reliable data workflows,
+            develop KPI dashboards and translate complex datasets into business insights.
           </p>
 
           <div class="hero-actions">
@@ -2064,7 +2108,7 @@
             <div class="milestone-copy">
               <div class="milestone-label">A little project milestone</div>
               <div class="milestone-title">MaintainIQ caught Agensi.io's attention</div>
-              <div class="milestone-detail">They reached out to explore a potential AI Agent Skill listing.</div>
+              <div class="milestone-detail">Invited to submit a paid AI Skill listing; currently under review.</div>
             </div>
             <a class="milestone-link"
               href="https://github.com/ayazcse/maintainiq"
@@ -2158,7 +2202,7 @@
     <div class="trust-strip">
       <div class="trust-item reveal"><div class="trust-number">1+ Year</div><div class="trust-label">Hands-on analytics experience</div></div>
       <div class="trust-item reveal"><div class="trust-number">3</div><div class="trust-label">Analytics internships</div></div>
-      <div class="trust-item reveal"><div class="trust-number">1.24M+</div><div class="trust-label">Rows validated in MaintainIQ</div></div>
+      <div class="trust-item reveal"><div class="trust-number">1.24M+</div><div class="trust-label">Synthetic machine records analysed</div></div>
       <div class="trust-item reveal"><div class="trust-number">Top 5</div><div class="trust-label">Build With AI finalist · 50+ teams</div></div>
     </div>
 
@@ -2176,8 +2220,8 @@
         <div class="section-label">Work Experience</div>
         <h2>Practical experience.<br>Measurable outcomes.</h2>
         <p class="section-intro">
-          1+ year of hands-on analytics experience across three internships,
-          covering data quality, customer analytics, SQL, Python automation and BI reporting.
+          Three analytics internships spanning large-scale data analysis, Power BI modelling,
+          machine-learning workflows, data quality and executive reporting.
         </p>
       </div>
 
@@ -2185,46 +2229,56 @@
 
         <article class="experience-card reveal">
           <div class="experience-top">
-            <div>
-              <div class="role">Data Analytics Intern</div>
-              <div class="company">VirtualWorks · Remote</div>
-            </div>
+            <div><div class="role">Data Analytics Intern</div><div class="company">VirtualWorks · Remote</div></div>
             <div class="date">Nov 2026 – Present</div>
           </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>2.4M+</strong><span>records analysed</span></div>
+            <div class="experience-stat"><strong>18+</strong><span>data sources</span></div>
+            <div class="experience-stat"><strong>12</strong><span>business KPIs</span></div>
+          </div>
           <ul class="bullet-list">
-            <li>Clean and validate raw datasets containing duplicate records, missing values and inconsistent formats to strengthen downstream data quality.</li>
-            <li>Analyze subscription cancellations and customer engagement patterns to identify churn drivers and retention opportunities.</li>
-            <li>Build interactive dashboards and geospatial sales visualizations to communicate performance metrics and expansion opportunities.</li>
+            <li>Integrated and analysed 2.4M+ records across 18+ operational sources using Python, SQL and PostgreSQL.</li>
+            <li>Investigated a simulated ₹32L quarterly revenue variance through transaction-level analysis and root-cause checks.</li>
+            <li>Built a 14-check data-quality framework and automated ETL workflows; developed executive Power BI reporting with DAX and AI-assisted analytical prototypes.</li>
           </ul>
+          <div class="experience-tools"><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>Power BI</span><span>DAX</span><span>AWS</span></div>
         </article>
 
         <article class="experience-card reveal">
           <div class="experience-top">
-            <div>
-              <div class="role">Power BI Dashboard Intern</div>
-              <div class="company">YuvaIntern · Remote</div>
-            </div>
+            <div><div class="role">Power BI Dashboard Intern</div><div class="company">YuvaIntern · Remote</div></div>
             <div class="date">Jan 2026 – Mar 2026</div>
           </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>8</strong><span>dashboards</span></div>
+            <div class="experience-stat"><strong>35+</strong><span>DAX measures</span></div>
+            <div class="experience-stat"><strong>500K+</strong><span>records transformed</span></div>
+          </div>
           <ul class="bullet-list">
-            <li>Designed Power BI dashboards using DAX measures and Power Query ETL to consolidate multi-source data into unified KPI views.</li>
-            <li>Built visual reports tracking revenue trends and operational metrics to support faster stakeholder decisions.</li>
+            <li>Developed 8 interactive dashboards across Sales, Finance, Inventory and Customer Analytics.</li>
+            <li>Designed star-schema models spanning 12+ tables and authored 35+ DAX measures for reusable KPI reporting.</li>
+            <li>Transformed 500K+ transactional records using Power Query, SQL and Python, supporting consistent reporting across business functions.</li>
           </ul>
+          <div class="experience-tools"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Excel</span></div>
         </article>
 
         <article class="experience-card reveal">
           <div class="experience-top">
-            <div>
-              <div class="role">Data Science Intern</div>
-              <div class="company">Celebal Technologies · Remote</div>
-            </div>
+            <div><div class="role">Data Science Intern</div><div class="company">Celebal Technologies · Remote</div></div>
             <div class="date">May 2025 – Jul 2025</div>
           </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>850K+</strong><span>records processed</span></div>
+            <div class="experience-stat"><strong>12+</strong><span>features engineered</span></div>
+            <div class="experience-stat"><strong>4</strong><span>ML models evaluated</span></div>
+          </div>
           <ul class="bullet-list">
-            <li>Analyzed 20,000+ records using SQL and Python; cleaned and validated data with Pandas, improving dataset accuracy by 15%.</li>
-            <li>Automated weekly reporting workflows in Python, reducing manual reporting effort by 10+ hours per week.</li>
-            <li>Conducted exploratory data analysis to identify demand trends, customer behavior patterns and operational bottlenecks.</li>
+            <li>Processed 850K+ records with Python, Pandas, NumPy and SQL for exploratory analysis and data preparation.</li>
+            <li>Engineered 12+ predictive features and evaluated four models for customer-churn and demand-forecasting use cases.</li>
+            <li>Applied cross-validation, hyperparameter tuning and SHAP explainability; built FastAPI inference endpoints and Streamlit demonstrations.</li>
           </ul>
+          <div class="experience-tools"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>Streamlit</span></div>
         </article>
 
       </div>
@@ -2281,11 +2335,11 @@
               </a>
 
               <a
-                href="https://opspulse-dashboard.onrender.com"
+                href="https://github.com/ayazcse/OpsPulse/blob/main/docs/ANALYSIS_SUMMARY.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="project-link">
-                Live Dashboard ↗
+                Analysis ↗
               </a>
 
             </div>
@@ -2302,6 +2356,12 @@
 
           <div class="project-metric">
             108K+ support tickets · 560 employees · 34 teams · 11K customer accounts
+          </div>
+          <div class="dashboard-preview" aria-label="Illustrative OpsPulse operations dashboard preview based on synthetic project data">
+            <div class="dashboard-preview-head"><span class="dashboard-preview-title">SERVICE DELIVERY OVERVIEW</span><span class="dashboard-preview-tag">Synthetic demo</span></div>
+            <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>108K+</strong><span>Tickets</span></div><div class="dashboard-kpi"><strong>560</strong><span>Employees</span></div><div class="dashboard-kpi"><strong>34</strong><span>Teams</span></div><div class="dashboard-kpi"><strong>11K</strong><span>Accounts</span></div></div>
+            <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Monthly SLA activity</div><div class="dashboard-bars orange"><i style="--bar:82%"></i><i style="--bar:67%"></i><i style="--bar:73%"></i><i style="--bar:55%"></i><i style="--bar:62%"></i><i style="--bar:46%"></i><i style="--bar:58%"></i><i style="--bar:39%"></i></div><div class="dashboard-legend"><span>Start</span><span>Latest</span></div></div>
+            <div class="dashboard-chart"><div class="dashboard-chart-label">Operations lenses</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>SLA breaches</span><b>Trend</b></div><div class="dashboard-progress"><i style="--progress:68%"></i></div></div><div><div class="dashboard-list-row"><span>Resolution time</span><b>Analyse</b></div><div class="dashboard-progress"><i style="--progress:74%"></i></div></div><div><div class="dashboard-list-row"><span>CSAT</span><b>Monitor</b></div><div class="dashboard-progress"><i style="--progress:86%"></i></div></div></div></div></div>
           </div>
 
           <div class="project-desc">
@@ -2610,7 +2670,13 @@
 
 
           <div class="project-metric">
-            876K+ sensor readings · PostgreSQL · ROC-AUC 0.66
+            1.24M+ records · 300 machines · 4 plants · 56 tests
+          </div>
+          <div class="dashboard-preview" aria-label="Illustrative MaintainIQ machine health dashboard preview based on synthetic project data">
+            <div class="dashboard-preview-head"><span class="dashboard-preview-title">MACHINE HEALTH MONITOR</span><span class="dashboard-preview-tag">Synthetic demo</span></div>
+            <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>300</strong><span>Machines</span></div><div class="dashboard-kpi"><strong>4</strong><span>Plants</span></div><div class="dashboard-kpi"><strong>1.24M</strong><span>Records</span></div><div class="dashboard-kpi"><strong>56</strong><span>Tests passed</span></div></div>
+            <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Health score distribution</div><div class="dashboard-bars purple"><i style="--bar:34%"></i><i style="--bar:52%"></i><i style="--bar:69%"></i><i style="--bar:84%"></i><i style="--bar:94%"></i><i style="--bar:73%"></i><i style="--bar:55%"></i><i style="--bar:40%"></i></div><div class="dashboard-legend"><span>Critical</span><span>Healthy</span></div></div>
+            <div class="dashboard-chart"><div class="dashboard-chart-label">Maintenance review</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Failure patterns</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:72%"></i></div></div><div><div class="dashboard-list-row"><span>Anomalies</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:58%"></i></div></div><div><div class="dashboard-list-row"><span>Data validation</span><b>21 rules</b></div><div class="dashboard-progress"><i style="--progress:92%"></i></div></div></div></div></div>
           </div>
 
 
@@ -2622,6 +2688,8 @@
             GenAI analyst surfaced through FastAPI, Streamlit and
             Power BI.
           </div>
+
+          <div class="project-note"><strong>Agensi Marketplace:</strong> Invited to submit a paid AI Skill listing after the project was discovered on GitHub. Submission is currently under review.</div>
 
 
           <div class="tech-stack">
@@ -2683,6 +2751,12 @@
 
           <div class="project-metric">
             170K+ orders · 4 ML models · grounded GenAI analyst
+          </div>
+          <div class="dashboard-preview" aria-label="Illustrative SupplyIQ dashboard preview based on synthetic project data">
+            <div class="dashboard-preview-head"><span class="dashboard-preview-title">SUPPLY CHAIN CONTROL TOWER</span><span class="dashboard-preview-tag">Synthetic demo</span></div>
+            <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>170.8K</strong><span>Orders analysed</span></div><div class="dashboard-kpi"><strong>60</strong><span>Suppliers</span></div><div class="dashboard-kpi"><strong>22</strong><span>Warehouses</span></div><div class="dashboard-kpi"><strong>139</strong><span>High-risk pairs</span></div></div>
+            <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Demand &amp; inventory movement</div><div class="dashboard-bars"><i style="--bar:42%"></i><i style="--bar:58%"></i><i style="--bar:48%"></i><i style="--bar:72%"></i><i style="--bar:64%"></i><i style="--bar:88%"></i><i style="--bar:76%"></i><i style="--bar:96%"></i></div><div class="dashboard-legend"><span>W1</span><span>W4</span><span>W8</span></div></div>
+            <div class="dashboard-chart"><div class="dashboard-chart-label">Risk review queue</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Stockout risk</span><b>High</b></div><div class="dashboard-progress"><i style="--progress:82%"></i></div></div><div><div class="dashboard-list-row"><span>Supplier risk</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:64%"></i></div></div><div><div class="dashboard-list-row"><span>Data quality</span><b>99.9%</b></div><div class="dashboard-progress"><i style="--progress:99.9%"></i></div></div></div></div></div>
           </div>
 
 
