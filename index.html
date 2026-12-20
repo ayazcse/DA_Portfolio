@@ -501,6 +501,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      isolation: isolate;
+    }
+
+    /* A restrained halo keeps the portrait as the hero, not the effects. */
+    .avatar-area::before {
+      content: "";
+      position: absolute;
+      width: min(92%, 470px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(124,106,247,.13) 0%, rgba(77,217,172,.045) 42%, transparent 72%);
+      filter: blur(18px);
+      z-index: -1;
+      pointer-events: none;
+      animation: avatarHalo 7s ease-in-out infinite alternate;
     }
 
     .avatar-ring {
@@ -538,8 +554,41 @@
       content: "";
       position: absolute;
       inset: -34px;
-      border: 1px solid rgba(77,217,172,.08);
+      border: 1px solid rgba(77,217,172,.11);
       border-radius: 50%;
+      box-shadow: 0 0 32px rgba(77,217,172,.035), inset 0 0 28px rgba(124,106,247,.025);
+      animation: avatarOrbit 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .avatar-ring {
+      box-shadow:
+        0 0 0 12px rgba(124,106,247,.025),
+        0 0 70px rgba(124,106,247,.12),
+        inset 0 0 50px rgba(124,106,247,.06),
+        0 28px 90px rgba(0,0,0,.22);
+    }
+
+    .floating-card {
+      border-color: rgba(190,184,255,.17);
+      background: linear-gradient(145deg, rgba(20,20,31,.94), rgba(12,12,20,.88));
+      box-shadow: 0 18px 45px rgba(0,0,0,.35), 0 0 28px rgba(124,106,247,.055);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .floating-card:hover {
+      border-color: rgba(124,106,247,.42);
+      box-shadow: 0 22px 52px rgba(0,0,0,.4), 0 0 34px rgba(124,106,247,.12);
+    }
+
+    @keyframes avatarHalo {
+      from { transform: scale(.96); opacity: .72; }
+      to { transform: scale(1.04); opacity: 1; }
+    }
+
+    @keyframes avatarOrbit {
+      from { transform: rotate(-5deg) scale(.99); opacity: .65; }
+      to { transform: rotate(5deg) scale(1.015); opacity: 1; }
     }
 
     .avatar-img {
