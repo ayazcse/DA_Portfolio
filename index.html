@@ -2126,6 +2126,48 @@
       *, *::before, *::after { scroll-behavior: auto !important; }
     }
 
+    /* Personal voice introduction */
+    .voice-intro {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      width: min(100%, 520px);
+      margin: -.55rem 0 1.65rem;
+      padding: .85rem 1rem;
+      border: 1px solid rgba(169,158,249,.2);
+      border-radius: 17px;
+      background: linear-gradient(110deg, rgba(124,106,247,.10), rgba(77,217,172,.045));
+      box-shadow: 0 14px 38px rgba(0,0,0,.16);
+    }
+    .voice-intro-mark {
+      width: 42px; height: 42px; flex: 0 0 42px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      color: var(--purple-light);
+      background: rgba(124,106,247,.15);
+      font-size: 1.2rem;
+    }
+    .voice-intro-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; line-height: 1.4; }
+    .voice-intro-eyebrow { color: var(--cyan); font-size: .62rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .voice-intro-copy strong { color: var(--text); font-size: .82rem; }
+    .voice-intro-note { color: var(--muted); font-size: .68rem; }
+    .voice-intro-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      flex: 0 0 auto; border: 1px solid rgba(169,158,249,.28);
+      border-radius: 100px; padding: .62rem .9rem;
+      color: #fff; background: rgba(124,106,247,.2);
+      font: 600 .72rem "DM Sans", sans-serif; cursor: pointer;
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .voice-intro-button:hover { background: rgba(124,106,247,.34); border-color: rgba(169,158,249,.55); transform: translateY(-1px); }
+    .voice-intro-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    @media (max-width: 560px) {
+      .voice-intro { gap: .65rem; padding: .75rem; }
+      .voice-intro-mark { width: 36px; height: 36px; flex-basis: 36px; }
+      .voice-intro-button { padding: .58rem .72rem; }
+      .voice-intro-note { font-size: .62rem; }
+    }
+
   </style>
 </head>
 
@@ -2213,6 +2255,19 @@
               Download Resume ↗
             </a>
 
+          </div>
+
+          <div class="voice-intro reveal" id="voiceIntro">
+            <div class="voice-intro-mark" aria-hidden="true">♫</div>
+            <div class="voice-intro-copy">
+              <span class="voice-intro-eyebrow">A quick hello</span>
+              <strong>Hear my introduction</strong>
+              <span class="voice-intro-note" id="voiceIntroStatus" aria-live="polite">A short, 25-second introduction</span>
+            </div>
+            <button class="voice-intro-button" id="voiceIntroButton" type="button" aria-label="Play Ayaz's introduction">
+              <span id="voiceIntroIcon" aria-hidden="true">▶</span>
+              <span id="voiceIntroLabel">Play intro</span>
+            </button>
           </div>
 
           <div class="milestone-card reveal">
@@ -3895,6 +3950,93 @@
       resize();
       window.addEventListener("resize", resize, { passive: true });
       draw();
+    })();
+
+    /* ---------------------------------------------
+       SPOKEN PORTFOLIO INTRO
+       Uses the browser's built-in speech voice; starts only
+       after the visitor presses Play (no surprise autoplay).
+    --------------------------------------------- */
+    (() => {
+      const button = document.getElementById("voiceIntroButton");
+      const icon = document.getElementById("voiceIntroIcon");
+      const label = document.getElementById("voiceIntroLabel");
+      const status = document.getElementById("voiceIntroStatus");
+      if (!button || !("speechSynthesis" in window)) {
+        if (button) {
+          button.disabled = true;
+          button.title = "Audio introduction is not supported in this browser.";
+          status.textContent = "Audio intro is not supported in this browser";
+        }
+        return;
+      }
+
+      const intro = "Hi, I'm Ayaz Alam, a Computer Science graduate with a strong interest in data analytics and business intelligence. I enjoy using Python, SQL and Power BI to turn raw data into clear, useful insights. I've worked on practical projects involving dashboards, data pipelines and predictive analytics. Thanks for visiting my portfolio. I invite you to explore my work and get in touch.";
+      let speaking = false;
+      let paused = false;
+      let utterance = null;
+
+      function chooseVoice() {
+        const voices = window.speechSynthesis.getVoices();
+        return voices.find(v => /^en-IN$/i.test(v.lang) && /female|zira|heera|priya|neerja/i.test(v.name))
+          || voices.find(v => /^en-IN$/i.test(v.lang))
+          || voices.find(v => /^en-GB$/i.test(v.lang) && /female|libby|sonia/i.test(v.name))
+          || voices.find(v => /^en-US$/i.test(v.lang) && /female|aria|jenny|samantha/i.test(v.name))
+          || voices.find(v => /^en/i.test(v.lang))
+          || null;
+      }
+
+      function resetIntro(message) {
+        speaking = false;
+        paused = false;
+        utterance = null;
+        icon.textContent = "▶";
+        label.textContent = "Play intro";
+        button.setAttribute("aria-label", "Play Ayaz's introduction");
+        status.textContent = message || "A short, 25-second introduction";
+      }
+
+      button.addEventListener("click", () => {
+        if (paused) {
+          window.speechSynthesis.resume();
+          paused = false;
+          icon.textContent = "Ⅱ";
+          label.textContent = "Pause";
+          status.textContent = "Playing your introduction";
+          return;
+        }
+        if (speaking) {
+          window.speechSynthesis.pause();
+          paused = true;
+          icon.textContent = "▶";
+          label.textContent = "Resume";
+          status.textContent = "Introduction paused";
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        utterance = new SpeechSynthesisUtterance(intro);
+        utterance.lang = "en-IN";
+        utterance.rate = 0.91;
+        utterance.pitch = 0.96;
+        utterance.volume = 1;
+        const voice = chooseVoice();
+        if (voice) utterance.voice = voice;
+
+        utterance.onstart = () => {
+          speaking = true;
+          paused = false;
+          icon.textContent = "Ⅱ";
+          label.textContent = "Pause";
+          status.textContent = "Playing your introduction";
+          button.setAttribute("aria-label", "Pause Ayaz's introduction");
+        };
+        utterance.onend = () => resetIntro("Introduction finished · Replay anytime");
+        utterance.onerror = () => resetIntro("Audio could not play. Please try again.");
+        window.speechSynthesis.speak(utterance);
+      });
+
+      window.addEventListener("beforeunload", () => window.speechSynthesis.cancel());
     })();
 
 </script>
