@@ -2127,24 +2127,92 @@
     }
 
   </style>
-</head>
 
+  <style>
+    /* CINEMATIC PORTFOLIO LAYER */
+    :root{--purple:#8b7cff;--purple-light:#b8afff;--cyan:#58e6c1;--max:1240px}
+    html{scroll-padding-top:105px}
+    body{background-color:#070811}
+    body:before{opacity:.045}
+    .cinema-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:10000;background:linear-gradient(90deg,#58e6c1,#8b7cff,#d28cff);box-shadow:0 0 18px rgba(139,124,255,.65)}
+    .cinema-noise{position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.12;background:radial-gradient(ellipse at 50% 0%,rgba(139,124,255,.13),transparent 55%);mix-blend-mode:screen}
+    nav{height:78px;background:rgba(7,8,17,.72);border-bottom:1px solid rgba(184,175,255,.09)}
+    .nav-logo{font-size:1.5rem;letter-spacing:-.07em}
+    .nav-logo span{color:var(--cyan)}
+    .nav-right{gap:1.35rem}
+    .nav-links{gap:1.2rem}
+    .nav-links a{position:relative;font-size:.78rem;letter-spacing:.01em}
+    .nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-9px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:right .25s}
+    .nav-links a:hover:after,.nav-links a.active:after{right:0}
+    .hero{max-width:1320px;min-height:100svh;padding-top:145px;padding-bottom:85px}
+    .hero-layout{gap:3.2rem;grid-template-columns:1.08fr .92fr}
+    .hero-kicker{border-color:rgba(88,230,193,.25);background:rgba(88,230,193,.055);color:#9af4df}
+    h1{font-size:clamp(3.5rem,6.4vw,6.4rem);line-height:.94;letter-spacing:-.075em}
+    h1 .purple{background:linear-gradient(120deg,#a99cff,#7d6bff 65%,#d3a6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h1 .cyan{background:linear-gradient(110deg,#62f0cb,#48bdf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-subtitle{font-size:1.04rem;max-width:600px}
+    .btn-primary{background:linear-gradient(120deg,#7968ff,#a06bff);box-shadow:0 12px 36px rgba(124,106,247,.3)}
+    .avatar-area{min-height:590px;perspective:1000px}
+    .avatar-ring{width:min(390px,31vw);height:min(390px,31vw);border-color:rgba(166,151,255,.48);box-shadow:0 0 0 15px rgba(139,124,255,.035),0 0 100px rgba(124,106,247,.2),inset 0 0 60px rgba(124,106,247,.09)}
+    .avatar-ring:before{border-color:rgba(88,230,193,.35);border-style:dashed}
+    .avatar-ring:after{inset:-48px;border-color:rgba(139,124,255,.18)}
+    .avatar-img{width:calc(min(390px,31vw) - 50px);height:calc(min(390px,31vw) - 50px);border-color:rgba(255,255,255,.11)}
+    .floating-card{border-color:rgba(184,175,255,.2);backdrop-filter:blur(22px);border-radius:17px}
+    .fc-one{right:-5px;top:55px}.fc-two{left:-12px;bottom:105px}.fc-three{right:0;bottom:28px}
+    .trust-strip{padding-top:1rem}
+    .trust-item,.experience-card,.project-card,.education-card,.skill-card,.credential,.contact-box{background:linear-gradient(145deg,rgba(19,20,36,.88),rgba(10,11,21,.9));border-color:rgba(177,168,255,.12);box-shadow:0 18px 60px rgba(0,0,0,.18)}
+    section.content-section{padding-top:7rem;padding-bottom:7rem;position:relative}
+    section.content-section:before{content:"";position:absolute;top:0;left:5vw;right:5vw;height:1px;background:linear-gradient(90deg,transparent,rgba(151,140,255,.22),rgba(88,230,193,.16),transparent)}
+    .section-label{color:#a99cff}
+    h2{letter-spacing:-.06em}
+    .project-card{overflow:hidden;position:relative}
+    .project-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 90% 0%,rgba(139,124,255,.10),transparent 42%);opacity:0;transition:opacity .35s}
+    .project-card:hover:before{opacity:1}
+    .project-card:hover,.experience-card:hover,.skill-card:hover{transform:translateY(-8px) rotateX(1deg);border-color:rgba(139,124,255,.48);box-shadow:0 28px 75px rgba(0,0,0,.34),0 0 40px rgba(124,106,247,.1)}
+    .contact-box{border-color:rgba(139,124,255,.25);background:radial-gradient(circle at 50% 0%,rgba(124,106,247,.16),transparent 55%),linear-gradient(145deg,#141526,#0b0c17)}
+    footer{border-top:1px solid rgba(177,168,255,.1)}
+    .reveal{transform:translateY(24px);opacity:0;transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{transform:translateY(0);opacity:1}
+    .section-nav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:400;display:flex;flex-direction:column;gap:12px}
+    .section-nav a{width:7px;height:7px;border-radius:50%;background:rgba(210,207,255,.28);border:1px solid rgba(210,207,255,.4);transition:.25s;position:relative}
+    .section-nav a.active{height:24px;border-radius:8px;background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 14px rgba(88,230,193,.65)}
+    .section-nav a span{position:absolute;right:16px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.68rem;color:#d8d4ff;background:rgba(10,11,22,.9);padding:4px 8px;border:1px solid rgba(177,168,255,.16);border-radius:7px;opacity:0;pointer-events:none;transition:.2s}
+    .section-nav a:hover span{opacity:1}
+    @media(max-width:1000px){.nav-availability{display:none}.nav-links{gap:.85rem}.nav-links a{font-size:.72rem}.hero-layout{gap:1.5rem}.avatar-area{min-height:480px}}
+    @media(max-width:760px){
+      nav{height:auto;min-height:66px;padding:10px 4vw;align-items:flex-start;gap:10px;flex-wrap:wrap}
+      .nav-right{width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+      .nav-right::-webkit-scrollbar{display:none}
+      .nav-links{width:max-content;gap:1.15rem;flex-wrap:nowrap}
+      .nav-links a{white-space:nowrap;font-size:.72rem}
+      .hero{padding-top:135px}
+      .hero-layout{grid-template-columns:1fr;gap:1rem}
+      .avatar-area{min-height:390px;order:-1}
+      .avatar-ring{width:min(290px,70vw);height:min(290px,70vw)}
+      .avatar-img{width:min(245px,59vw);height:min(245px,59vw)}
+      .section-nav{display:none}
+      section.content-section{padding-top:5rem;padding-bottom:5rem}
+    }
+    @media(max-width:420px){.hero{padding-left:5vw;padding-right:5vw}.avatar-area{min-height:340px}.fc-one{top:10px}.fc-two{bottom:75px}.fc-three{bottom:0}.floating-card{padding:.55rem .65rem}.fc-title{font-size:.62rem}.fc-value{font-size:.72rem}}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.cinema-progress{display:none}.section-nav{display:none}}
+  </style>
+</head>
 <body>
-<nav id="navbar">
-    <a href="index.html" class="nav-logo">Ayaz<span>.</span></a>
-    <div class="nav-right">
-      <div class="nav-availability"><span class="live-dot"></span>Working Data Analyst · Open to opportunities</div>
-      <ul class="nav-links">
-        <li><a href="experience.html">Experience</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="education.html">Education</a></li>
-        <li><a href="skills.html">Skills</a></li>
-        <li><a href="certifications.html">Certifications</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+<div class="cinema-progress" id="cinemaProgress"></div><div class="cinema-noise" aria-hidden="true"></div>
+<nav id="navbar" aria-label="Main navigation">
+  <a href="#home" class="nav-logo">Ayaz<span>.</span></a>
+  <div class="nav-right">
+    <div class="nav-availability"><span class="live-dot"></span>Open to opportunities</div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#certifications">Credentials</a></li><li><a href="#contact" class="nav-cta">Contact ↗</a></li>
+    </ul>
+  </div>
+</nav>
+<nav class="section-nav" aria-label="Section shortcuts">
+  <a href="#home" class="active"><span>Home</span></a><a href="#experience"><span>Experience</span></a><a href="#projects"><span>Projects</span></a><a href="#education"><span>Education</span></a><a href="#skills"><span>Skills</span></a><a href="#certifications"><span>Credentials</span></a><a href="#contact"><span>Contact</span></a>
+</nav>
 <main>
+
 <section class="hero" id="home">
 
       <div class="hero-layout">
@@ -2279,6 +2347,1243 @@
       </div>
 
     </section>
+
+
+
+<section class="content-section" id="experience">
+
+      <div class="section-head reveal">
+        <div class="section-label">Work Experience</div>
+        <h2>Practical experience.<br>Measurable outcomes.</h2>
+        <p class="section-intro">
+          Three analytics internships spanning large-scale data analysis, Power BI modelling,
+          machine-learning workflows, data quality and executive reporting.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><div class="role">Data Analytics Intern</div><div class="company">VirtualWorks · Remote</div></div>
+            <div class="date">Nov 2026 – Present</div>
+          </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>2.4M+</strong><span>records analysed</span></div>
+            <div class="experience-stat"><strong>18+</strong><span>data sources</span></div>
+            <div class="experience-stat"><strong>12</strong><span>business KPIs</span></div>
+          </div>
+          <ul class="bullet-list">
+            <li>Integrated and analysed 2.4M+ records across 18+ operational sources using Python, SQL and PostgreSQL.</li>
+            <li>Investigated a simulated ₹32L quarterly revenue variance through transaction-level analysis and root-cause checks.</li>
+            <li>Built a 14-check data-quality framework and automated ETL workflows; developed executive Power BI reporting with DAX and AI-assisted analytical prototypes.</li>
+          </ul>
+          <div class="experience-tools"><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>Power BI</span><span>DAX</span><span>AWS</span></div>
+        </article>
+
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><div class="role">Power BI Dashboard Intern</div><div class="company">YuvaIntern · Remote</div></div>
+            <div class="date">Jan 2026 – Mar 2026</div>
+          </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>8</strong><span>dashboards</span></div>
+            <div class="experience-stat"><strong>35+</strong><span>DAX measures</span></div>
+            <div class="experience-stat"><strong>500K+</strong><span>records transformed</span></div>
+          </div>
+          <ul class="bullet-list">
+            <li>Developed 8 interactive dashboards across Sales, Finance, Inventory and Customer Analytics.</li>
+            <li>Designed star-schema models spanning 12+ tables and authored 35+ DAX measures for reusable KPI reporting.</li>
+            <li>Transformed 500K+ transactional records using Power Query, SQL and Python, supporting consistent reporting across business functions.</li>
+          </ul>
+          <div class="experience-tools"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Excel</span></div>
+        </article>
+
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><div class="role">Data Science Intern</div><div class="company">Celebal Technologies · Remote</div></div>
+            <div class="date">May 2025 – Jul 2025</div>
+          </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>850K+</strong><span>records processed</span></div>
+            <div class="experience-stat"><strong>12+</strong><span>features engineered</span></div>
+            <div class="experience-stat"><strong>4</strong><span>ML models evaluated</span></div>
+          </div>
+          <ul class="bullet-list">
+            <li>Processed 850K+ records with Python, Pandas, NumPy and SQL for exploratory analysis and data preparation.</li>
+            <li>Engineered 12+ predictive features and evaluated four models for customer-churn and demand-forecasting use cases.</li>
+            <li>Applied cross-validation, hyperparameter tuning and SHAP explainability; built FastAPI inference endpoints and Streamlit demonstrations.</li>
+          </ul>
+          <div class="experience-tools"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>Streamlit</span></div>
+        </article>
+
+      </div>
+    </section>
+
+
+
+<section class="content-section" id="projects">
+
+      <div class="section-head reveal">
+
+        <div class="section-label">
+          Selected Projects
+        </div>
+
+        <h2>
+          Built for<br>
+          <span style="color:var(--cyan)">real-world analytics.</span>
+        </h2>
+
+        <p class="section-intro">
+          End-to-end projects covering ETL, SQL, analytics, dashboards,
+          data validation, machine learning and business intelligence.
+        </p>
+
+      </div>
+
+
+      <div class="projects-grid">
+
+
+        <!-- =================================================
+             OPSPULSE
+        ================================================== -->
+
+        <article class="project-card featured reveal">
+
+          <div class="project-glow glow-cyan"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-cyan">
+              🎛️
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/OpsPulse"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://github.com/ayazcse/OpsPulse/blob/main/docs/ANALYSIS_SUMMARY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Analysis ↗
+              </a>
+
+            </div>
+
+          </div>
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+          <div class="project-title">
+            OpsPulse — Operations Intelligence &amp; Service Delivery Control Room
+          </div>
+
+          <div class="project-metric">
+            108K+ support tickets · 560 employees · 34 teams · 11K customer accounts
+          </div>
+          <div class="dashboard-preview" aria-label="Illustrative OpsPulse operations dashboard preview based on synthetic project data">
+            <div class="dashboard-preview-head"><span class="dashboard-preview-title">SERVICE DELIVERY OVERVIEW</span><span class="dashboard-preview-tag">Synthetic demo</span></div>
+            <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>108K+</strong><span>Tickets</span></div><div class="dashboard-kpi"><strong>560</strong><span>Employees</span></div><div class="dashboard-kpi"><strong>34</strong><span>Teams</span></div><div class="dashboard-kpi"><strong>11K</strong><span>Accounts</span></div></div>
+            <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Monthly SLA activity</div><div class="dashboard-bars orange"><i style="--bar:82%"></i><i style="--bar:67%"></i><i style="--bar:73%"></i><i style="--bar:55%"></i><i style="--bar:62%"></i><i style="--bar:46%"></i><i style="--bar:58%"></i><i style="--bar:39%"></i></div><div class="dashboard-legend"><span>Start</span><span>Latest</span></div></div>
+            <div class="dashboard-chart"><div class="dashboard-chart-label">Operations lenses</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>SLA breaches</span><b>Trend</b></div><div class="dashboard-progress"><i style="--progress:68%"></i></div></div><div><div class="dashboard-list-row"><span>Resolution time</span><b>Analyse</b></div><div class="dashboard-progress"><i style="--progress:74%"></i></div></div><div><div class="dashboard-list-row"><span>CSAT</span><b>Monitor</b></div><div class="dashboard-progress"><i style="--progress:86%"></i></div></div></div></div></div>
+          </div>
+
+          <div class="project-desc">
+            Built an end-to-end operations analytics command centre using a reproducible
+            synthetic service-desk dataset. The dashboard brings executive KPIs, SLA
+            exposure, workforce allocation, customer satisfaction and data-quality
+            monitoring into one interactive workspace. Includes a structured SQL
+            warehouse with 10 dimension and 7 fact tables, plus DuckDB-based analysis
+            of operational questions.
+          </div>
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">SQL</span>
+            <span class="tech cyan">Streamlit</span>
+            <span class="tech orange">Pandas</span>
+            <span class="tech blue">DuckDB</span>
+            <span class="tech">Plotly</span>
+            <span class="tech cyan">Data Quality</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             ELECTIONSCOPE
+        ================================================== -->
+
+        <article class="project-card featured reveal">
+
+          <div class="project-glow glow-cyan"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-cyan">
+              🗳️
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/ElectionScope-India"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://election-scope-india.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            ElectionScope India — Electoral Roll Changes,
+            Election Data & Evidence Intelligence
+          </div>
+
+
+          <div class="project-metric">
+            29 cited public sources · 5-stage Python ETL · SQL analysis
+          </div>
+<div class="dashboard-preview" aria-label="Conceptual ELECTION DATA EXPLORER project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">ELECTION DATA EXPLORER</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Roll changes</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>District trends</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Source coverage</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Evidence checks</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars cyan"><i style="--bar:35%"></i><i style="--bar:62%"></i><i style="--bar:51%"></i><i style="--bar:82%"></i><i style="--bar:61%"></i><i style="--bar:91%"></i><i style="--bar:57%"></i><i style="--bar:86%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Roll changes</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>District trends</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Source coverage</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+
+
+          <div class="project-desc">
+            Evidence-driven data analytics investigation of India's
+            electoral rolls, election results and public claims.
+            Built a real 5-stage Python ETL pipeline
+            (ingest → clean → validate → analyze → export) and
+            SQL analysis scripts tested against SQLite.
+            Source-cited dashboards cover Delhi, Bihar and West Bengal,
+            a forward-looking Uttar Pradesh scenario monitor and a
+            claims & evidence timeline with explicit confidence levels.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">SQL</span>
+            <span class="tech cyan">SQLite</span>
+            <span class="tech orange">Data Validation</span>
+            <span class="tech blue">ETL Pipeline</span>
+            <span class="tech">Visualization</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             CONSTANTINOPLE
+        ================================================== -->
+
+        <article class="project-card featured reveal">
+
+          <div class="project-glow glow-orange"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-orange">
+              🏛️
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/constantinople-1453"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://constantinople-1453.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            Constantinople 1453 — Data-Driven Analysis
+            of the Fall, Transformation & Legacy
+          </div>
+
+
+          <div class="project-metric">
+            13 curated datasets · 45 cited sources · 10-page dashboard
+          </div>
+<div class="dashboard-preview" aria-label="Conceptual HISTORICAL DATA ATLAS project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">HISTORICAL DATA ATLAS</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Timeline</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Territorial change</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Source analysis</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Key events</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars orange"><i style="--bar:42%"></i><i style="--bar:69%"></i><i style="--bar:45%"></i><i style="--bar:76%"></i><i style="--bar:68%"></i><i style="--bar:98%"></i><i style="--bar:51%"></i><i style="--bar:80%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Timeline</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Territorial change</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Source analysis</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+
+
+          <div class="project-desc">
+            Evidence-driven historical analytics project built from
+            hand-curated source data. Designed a reproducible Python
+            pipeline for loading, cleaning, validation, transformation
+            and export, then built a 10-page React dashboard covering
+            campaign timelines, geography, defensive systems and
+            before-vs-after analysis.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">Pandas</span>
+            <span class="tech orange">React</span>
+            <span class="tech cyan">Visualization</span>
+            <span class="tech blue">Validation</span>
+            <span class="tech">Analytics</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             CONTROVERSY ANALYTICS
+        ================================================== -->
+
+        <article class="project-card featured reveal">
+
+          <div class="project-glow glow-purple"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-purple">
+              📊
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/controversy-analytics"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://controversy-analytics-ll789uaxfywdpbu3elrqd2.streamlit.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            Controversy Analytics — Does Controversy Pay?
+          </div>
+
+
+          <div class="project-metric">
+            Event-study analytics · Engagement · Search interest · Sentiment
+          </div>
+<div class="dashboard-preview" aria-label="Conceptual CONTROVERSY RESEARCH LAB project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">CONTROVERSY RESEARCH LAB</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Engagement</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Search interest</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Sentiment</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Event windows</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars purple"><i style="--bar:36%"></i><i style="--bar:63%"></i><i style="--bar:52%"></i><i style="--bar:83%"></i><i style="--bar:62%"></i><i style="--bar:92%"></i><i style="--bar:58%"></i><i style="--bar:87%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Engagement</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Search interest</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Sentiment</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+
+
+          <div class="project-desc">
+            A multi-source event study analyzing whether viral controversies
+            translate into measurable changes in audience attention,
+            engagement, search interest and online sentiment. Built an
+            analytical workflow using synthetic event data, event-impact
+            scoring, anomaly detection, lag analysis and sentiment-based
+            insights, with an interactive Streamlit dashboard for exploration.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">Pandas</span>
+            <span class="tech cyan">Streamlit</span>
+            <span class="tech orange">NLP</span>
+            <span class="tech blue">VADER</span>
+            <span class="tech">Plotly</span>
+            <span class="tech cyan">DuckDB</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             MAINTAINIQ
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-cyan"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-cyan">
+              🏭
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/maintainiq"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://maintainiq-api-rvol.onrender.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live API ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <span class="featured-badge">
+            ★ Flagship Project
+          </span>
+
+
+          <div class="project-title">
+            MaintainIQ — AI-Powered Predictive
+            Maintenance & Operations Intelligence
+          </div>
+
+
+          <div class="project-metric">
+            1.24M+ records · 300 machines · 4 plants · 56 tests
+          </div>
+          <div class="dashboard-preview" aria-label="Illustrative MaintainIQ machine health dashboard preview based on synthetic project data">
+            <div class="dashboard-preview-head"><span class="dashboard-preview-title">MACHINE HEALTH MONITOR</span><span class="dashboard-preview-tag">Synthetic demo</span></div>
+            <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>300</strong><span>Machines</span></div><div class="dashboard-kpi"><strong>4</strong><span>Plants</span></div><div class="dashboard-kpi"><strong>1.24M</strong><span>Records</span></div><div class="dashboard-kpi"><strong>56</strong><span>Tests passed</span></div></div>
+            <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Health score distribution</div><div class="dashboard-bars purple"><i style="--bar:34%"></i><i style="--bar:52%"></i><i style="--bar:69%"></i><i style="--bar:84%"></i><i style="--bar:94%"></i><i style="--bar:73%"></i><i style="--bar:55%"></i><i style="--bar:40%"></i></div><div class="dashboard-legend"><span>Critical</span><span>Healthy</span></div></div>
+            <div class="dashboard-chart"><div class="dashboard-chart-label">Maintenance review</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Failure patterns</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:72%"></i></div></div><div><div class="dashboard-list-row"><span>Anomalies</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:58%"></i></div></div><div><div class="dashboard-list-row"><span>Data validation</span><b>21 rules</b></div><div class="dashboard-progress"><i style="--progress:92%"></i></div></div></div></div></div>
+          </div>
+
+
+          <div class="project-desc">
+            End-to-end predictive maintenance platform for a simulated
+            300-machine, 4-plant manufacturer. Built a PostgreSQL
+            warehouse, 27 SQL analytics queries, ML failure prediction
+            with SHAP explainability, anomaly detection and a grounded
+            GenAI analyst surfaced through FastAPI, Streamlit and
+            Power BI.
+          </div>
+
+          <div class="project-note"><strong>Agensi Marketplace · APPROVED &amp; LIVE:</strong> MaintainIQ passed Agensi's review and is now publicly listed as a paid AI Skill. <a href="https://www.agensi.io/skills/maintainiq-predictive-maintenance-analyst" target="_blank" rel="noopener noreferrer">View marketplace listing ↗</a></div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">PostgreSQL</span>
+            <span class="tech orange">XGBoost</span>
+            <span class="tech cyan">SHAP</span>
+            <span class="tech blue">FastAPI</span>
+            <span class="tech">GenAI</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             SUPPLYIQ
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-purple"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-purple">
+              🧠
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/SupplyIQ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://supplyiq-dashboard.onrender.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Live Dashboard ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            SupplyIQ — AI-Powered Supply
+            Chain Risk Intelligence Platform
+          </div>
+
+
+          <div class="project-metric">
+            170K+ orders · 4 ML models · grounded GenAI analyst
+          </div>
+          <div class="dashboard-preview" aria-label="Illustrative SupplyIQ dashboard preview based on synthetic project data">
+            <div class="dashboard-preview-head"><span class="dashboard-preview-title">SUPPLY CHAIN CONTROL TOWER</span><span class="dashboard-preview-tag">Synthetic demo</span></div>
+            <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>170.8K</strong><span>Orders analysed</span></div><div class="dashboard-kpi"><strong>60</strong><span>Suppliers</span></div><div class="dashboard-kpi"><strong>22</strong><span>Warehouses</span></div><div class="dashboard-kpi"><strong>139</strong><span>High-risk pairs</span></div></div>
+            <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Demand &amp; inventory movement</div><div class="dashboard-bars"><i style="--bar:42%"></i><i style="--bar:58%"></i><i style="--bar:48%"></i><i style="--bar:72%"></i><i style="--bar:64%"></i><i style="--bar:88%"></i><i style="--bar:76%"></i><i style="--bar:96%"></i></div><div class="dashboard-legend"><span>W1</span><span>W4</span><span>W8</span></div></div>
+            <div class="dashboard-chart"><div class="dashboard-chart-label">Risk review queue</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Stockout risk</span><b>High</b></div><div class="dashboard-progress"><i style="--progress:82%"></i></div></div><div><div class="dashboard-list-row"><span>Supplier risk</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:64%"></i></div></div><div><div class="dashboard-list-row"><span>Data quality</span><b>99.9%</b></div><div class="dashboard-progress"><i style="--progress:99.9%"></i></div></div></div></div></div>
+          </div>
+
+
+          <div class="project-desc">
+            End-to-end platform simulating a mid-size supply chain
+            with 60 suppliers, 120 SKUs and 3 years of data.
+            Includes validated ETL, 22 advanced SQL queries,
+            demand forecasting, stockout and supplier risk scoring,
+            anomaly detection and retrieval-grounded AI analysis.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">SQL</span>
+            <span class="tech orange">LightGBM</span>
+            <span class="tech cyan">Power BI</span>
+            <span class="tech blue">FastAPI</span>
+            <span class="tech">GenAI</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             UPI
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-cyan"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-cyan">
+              💳
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/UPI-Payment-Analytics-Fraud-Insights-Dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://drive.google.com/drive/folders/16brccllpjN_CdqrywM9jAk0mGKu5bzBE?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            UPI Payment Analytics &
+            Fraud Insights Dashboard
+          </div>
+
+
+          <div class="project-metric">
+            80K+ transactions · 12 categories · 23% late-night signal
+          </div>
+<div class="dashboard-preview" aria-label="Conceptual UPI FRAUD MONITOR project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">UPI FRAUD MONITOR</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Transaction flow</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Risk signals</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Time patterns</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Category mix</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars purple"><i style="--bar:44%"></i><i style="--bar:58%"></i><i style="--bar:47%"></i><i style="--bar:78%"></i><i style="--bar:70%"></i><i style="--bar:100%"></i><i style="--bar:53%"></i><i style="--bar:82%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Transaction flow</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Risk signals</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Time patterns</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+
+
+          <div class="project-desc">
+            Processed 80,000+ UPI transactions across 12 payment
+            categories. Used SQL window functions to detect anomalous
+            patterns and built an interactive Power BI dashboard
+            with DAX time-intelligence measures for high-risk
+            merchant clusters.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">SQL</span>
+            <span class="tech cyan">Power BI</span>
+            <span class="tech orange">DAX</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             JOB MARKET
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-orange"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-orange">
+              💼
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/LinkedIn-Job-Market-Intelligence-Dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://drive.google.com/drive/folders/1oA4B7Rg1gjLexs0SJm0RMyvCrWP9CJYP?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            LinkedIn Job Market
+            Intelligence Dashboard
+          </div>
+
+
+          <div class="project-metric">
+            15K+ job postings · 10 sectors · skill demand analysis
+          </div>
+<div class="dashboard-preview" aria-label="Conceptual JOB MARKET INTELLIGENCE project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">JOB MARKET INTELLIGENCE</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Role demand</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Skill frequency</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Hiring trends</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Sector mix</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars cyan"><i style="--bar:38%"></i><i style="--bar:65%"></i><i style="--bar:54%"></i><i style="--bar:72%"></i><i style="--bar:64%"></i><i style="--bar:94%"></i><i style="--bar:60%"></i><i style="--bar:89%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Role demand</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Skill frequency</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Hiring trends</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+
+
+          <div class="project-desc">
+            Collected and cleaned 15,000+ job postings across
+            10 sectors. SQL aggregations surfaced skill demand
+            trends and experience-level distributions, visualized
+            through a Tableau dashboard covering hiring velocity
+            and remote-vs-onsite ratios.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech blue">Python</span>
+            <span class="tech">Pandas</span>
+            <span class="tech">SQL</span>
+            <span class="tech cyan">Tableau</span>
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             FOOD DELIVERY
+        ================================================== -->
+
+        <article class="project-card reveal">
+
+          <div class="project-glow glow-purple"></div>
+
+          <div class="project-top">
+
+            <div class="project-icon icon-purple">
+              🍕
+            </div>
+
+            <div class="project-links">
+
+              <a
+                href="https://github.com/ayazcse/Food-Delivery-Business-Intelligence-Dashboard"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://drive.google.com/drive/folders/1RUghyfgF-bcbkXwO3tMBtN8wDK8ZLEE_?usp=drive_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link">
+                Demo ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="project-title">
+            Food Delivery Business
+            Intelligence Dashboard
+          </div>
+
+
+          <div class="project-metric">
+            60K+ orders · 8 cities · operational KPI analysis
+          </div>
+<div class="dashboard-preview" aria-label="Conceptual FOOD DELIVERY ANALYTICS project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">FOOD DELIVERY ANALYTICS</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Order trends</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>City performance</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Delivery time</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Revenue mix</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars orange"><i style="--bar:45%"></i><i style="--bar:59%"></i><i style="--bar:48%"></i><i style="--bar:79%"></i><i style="--bar:71%"></i><i style="--bar:88%"></i><i style="--bar:54%"></i><i style="--bar:83%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Order trends</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>City performance</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Delivery time</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+
+
+          <div class="project-desc">
+            Analyzed 60,000+ delivery orders using SQL and Power
+            Query ETL pipelines across 8 cities. Tracked order
+            fulfillment, average delivery time and revenue per
+            zone while identifying peak-hour demand spikes and
+            cancellation root causes.
+          </div>
+
+
+          <div class="tech-stack">
+
+            <span class="tech">SQL</span>
+            <span class="tech cyan">Power BI</span>
+            <span class="tech orange">Power Query</span>
+            <span class="tech blue">Excel</span>
+
+          </div>
+
+        </article>
+
+      
+        <article class="project-card reveal">
+          <div class="project-glow glow-orange"></div>
+          <div class="project-top"><div class="project-icon icon-orange">📊</div></div>
+          <div class="project-title">Sales Performance &amp; BI Dashboard</div>
+          <div class="project-metric">Employee · Region · Product KPI reporting</div>
+<div class="dashboard-preview" aria-label="Conceptual SALES PERFORMANCE project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">SALES PERFORMANCE</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Revenue trend</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Product mix</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Regional sales</span></div><div class="dashboard-kpi"><strong>Review</strong><span>Target tracking</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars purple"><i style="--bar:39%"></i><i style="--bar:66%"></i><i style="--bar:55%"></i><i style="--bar:73%"></i><i style="--bar:65%"></i><i style="--bar:95%"></i><i style="--bar:61%"></i><i style="--bar:77%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Revenue trend</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Product mix</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Regional sales</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+          <div class="project-desc">
+            Built a business intelligence dashboard using Excel, Power BI and SQL to report
+            employee-wise, region-wise and product-wise KPIs, track performance trends and
+            analyze target achievement.
+          </div>
+          <div class="tech-stack">
+            <span class="tech blue">Excel</span><span class="tech cyan">Power BI</span><span class="tech">SQL</span>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-glow glow-purple"></div>
+          <div class="project-top"><div class="project-icon icon-purple">☁️</div></div>
+          <div class="project-title">AWS Cloud Analytics</div>
+          <div class="project-metric">Cloud storage · Serverless querying · ETL</div>
+<div class="dashboard-preview" aria-label="Conceptual AWS CLOUD ANALYTICS project dashboard preview">
+ <div class="dashboard-preview-head"><span class="dashboard-preview-title">AWS CLOUD ANALYTICS</span><span class="dashboard-preview-tag">Project view</span></div>
+ <div class="dashboard-kpis"><div class="dashboard-kpi"><strong>Explore</strong><span>Data pipeline</span></div><div class="dashboard-kpi"><strong>Analyse</strong><span>Storage layer</span></div><div class="dashboard-kpi"><strong>Track</strong><span>Query activity</span></div><div class="dashboard-kpi"><strong>Review</strong><span>ETL workflow</span></div></div>
+ <div class="dashboard-lower"><div class="dashboard-chart"><div class="dashboard-chart-label">Analytical trend preview · illustrative</div><div class="dashboard-bars cyan"><i style="--bar:46%"></i><i style="--bar:60%"></i><i style="--bar:49%"></i><i style="--bar:80%"></i><i style="--bar:72%"></i><i style="--bar:89%"></i><i style="--bar:55%"></i><i style="--bar:84%"></i></div><div class="dashboard-legend"><span>Earlier</span><span>Latest</span></div></div>
+ <div class="dashboard-chart"><div class="dashboard-chart-label">Analysis modules</div><div class="dashboard-list"><div><div class="dashboard-list-row"><span>Data pipeline</span><b>View</b></div><div class="dashboard-progress"><i style="--progress:78%"></i></div></div><div><div class="dashboard-list-row"><span>Storage layer</span><b>Review</b></div><div class="dashboard-progress"><i style="--progress:63%"></i></div></div><div><div class="dashboard-list-row"><span>Query activity</span><b>Track</b></div><div class="dashboard-progress"><i style="--progress:89%"></i></div></div></div></div></div></div>
+          <div class="project-desc">
+            Created a cloud analytics workflow using Amazon S3 for dataset storage,
+            AWS Glue for data cataloging and ETL, and Amazon Athena with SQL for querying
+            and analysis.
+          </div>
+          <div class="tech-stack">
+            <span class="tech orange">AWS S3</span><span class="tech blue">AWS Glue</span>
+            <span class="tech cyan">Athena</span><span class="tech">SQL</span>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+<section class="content-section" id="education">
+
+      <div class="section-head reveal">
+
+        <div class="section-label">
+          Education
+        </div>
+
+        <h2>
+          Academic foundation.
+        </h2>
+
+        <p class="section-intro">
+          Computer Science Engineering background with a focus on
+          analytical problem-solving and practical data work.
+        </p>
+
+      </div>
+
+
+      <div class="timeline">
+
+
+        <!-- BTECH -->
+
+        <div class="education-card reveal">
+
+          <div class="education-left">
+
+            <div class="edu-icon">
+              🎓
+            </div>
+
+            <div>
+
+              <div class="degree">
+                B.Tech — Computer Science Engineering
+              </div>
+
+              <div class="school">
+                Galgotias University, Greater Noida
+              </div>
+
+              <a href="https://drive.google.com/file/d/1YEZnWeLOup7iHd3VVobhLKwsDq2njZNI/view?usp=sharing" class="edu-link">
+                View Transcript / Marksheet ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="education-right">
+
+            <div class="score">
+              8.0 SGPA
+            </div>
+
+            <div class="year">
+              2022 – 2026
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- CLASS XII -->
+
+        <div class="education-card reveal">
+
+          <div class="education-left">
+
+            <div class="edu-icon">
+              📘
+            </div>
+
+            <div>
+
+              <div class="degree">
+                Class XII — CBSE Science
+              </div>
+
+              <div class="school">
+                Creane Memorial High School, Gaya, Bihar
+              </div>
+
+              <a
+                href="https://drive.google.com/file/d/19x8d4Oj-_c5u9886ebc2u-cPQ6DJc9ks/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="edu-link">
+                View Marksheet ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="education-right">
+
+            <div class="score">
+              75%
+            </div>
+
+            <div class="year">
+              2021
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- CLASS X -->
+
+        <div class="education-card reveal">
+
+          <div class="education-left">
+
+            <div class="edu-icon">
+              📗
+            </div>
+
+            <div>
+
+              <div class="degree">
+                Class X — CBSE
+              </div>
+
+              <div class="school">
+                Creane Memorial High School, Gaya, Bihar
+              </div>
+
+              <a
+                href="https://drive.google.com/file/d/19zy75_q95Tjb3gdDnT9xlbp_IShlMRlD/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="edu-link">
+                View Marksheet ↗
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <div class="education-right">
+
+            <div class="score">
+              87%
+            </div>
+
+            <div class="year">
+              2019
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+<section class="content-section" id="skills">
+      <div class="section-head reveal">
+        <div class="section-label">Technical Skills</div>
+        <h2>My analytics toolkit.</h2>
+        <p class="section-intro">
+          Tools and methods used across data preparation, querying, statistical analysis,
+          cloud analytics and business intelligence reporting.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal"><div class="skill-card-title">Programming &amp; Data Wrangling</div><div class="skill-list"><div class="skill"><span class="skill-dot purple-dot"></span>Python — Pandas, NumPy</div><div class="skill"><span class="skill-dot purple-dot"></span>SQL — Joins, CTEs, Window Functions</div><div class="skill"><span class="skill-dot purple-dot"></span>Microsoft Excel — Pivot Tables, Lookup Functions</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Business Intelligence</div><div class="skill-list"><div class="skill"><span class="skill-dot cyan-dot"></span>Power BI — DAX, Power Query</div><div class="skill"><span class="skill-dot cyan-dot"></span>Tableau</div><div class="skill"><span class="skill-dot cyan-dot"></span>Data Modelling &amp; KPI Design</div><div class="skill"><span class="skill-dot cyan-dot"></span>Dashboard Design &amp; Reporting</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Databases &amp; Cloud</div><div class="skill-list"><div class="skill"><span class="skill-dot orange-dot"></span>PostgreSQL, MySQL &amp; SQLite</div><div class="skill"><span class="skill-dot orange-dot"></span>AWS — S3, Athena, Glue, IAM, Redshift</div><div class="skill"><span class="skill-dot orange-dot"></span>Relational Data Modelling</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Analytics &amp; Statistics</div><div class="skill-list"><div class="skill"><span class="skill-dot purple-dot"></span>Exploratory Data Analysis</div><div class="skill"><span class="skill-dot purple-dot"></span>Statistical Analysis &amp; Hypothesis Testing</div><div class="skill"><span class="skill-dot purple-dot"></span>Data Cleaning, Validation &amp; QA</div><div class="skill"><span class="skill-dot purple-dot"></span>Trend, Cohort &amp; Root-Cause Analysis</div></div></div>
+        <div class="skill-card reveal"><div class="skill-card-title">Engineering &amp; Workflow</div><div class="skill-list"><div class="skill"><span class="skill-dot cyan-dot"></span>ETL &amp; Data Pipelines</div><div class="skill"><span class="skill-dot cyan-dot"></span>Git, GitHub &amp; Jupyter</div><div class="skill"><span class="skill-dot cyan-dot"></span>FastAPI &amp; Streamlit</div><div class="skill"><span class="skill-dot cyan-dot"></span>Machine Learning — Scikit-learn, XGBoost</div></div></div>
+      </div>
+    </section>
+
+
+
+<section class="content-section" id="certifications">
+
+      <div class="section-head reveal">
+
+        <div class="section-label">
+          Certifications & Achievements
+        </div>
+
+        <h2>
+          Credentials that<br>
+          support the work.
+        </h2>
+
+        <p class="section-intro">
+          Certifications and competitive achievements alongside
+          hands-on projects and internship experience.
+        </p>
+
+      </div>
+
+
+      <div class="credentials-grid">
+
+
+        <!-- YBI -->
+
+        <article class="credential reveal">
+
+          <div class="credential-icon">
+            🐍
+          </div>
+
+          <div>
+
+            <div class="credential-title">
+              Python for Data Science
+            </div>
+
+            <div class="credential-sub">
+              YBI Foundation · Data analysis,
+              visualization & ML fundamentals
+            </div>
+
+            <a
+              href="https://drive.google.com/file/d/1z-pfhOUeQthdI9hIoXU0KSR_XJ1HkKAC/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="credential-link">
+              View Certificate ↗
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- SKILLS4INDIA -->
+
+        <article class="credential reveal">
+
+          <div class="credential-icon">
+            🤖
+          </div>
+
+          <div>
+
+            <div class="credential-title">
+              Artificial Intelligence & Generative AI
+            </div>
+
+            <div class="credential-sub">
+              Skills4India · Applied AI concepts
+              and modern GenAI tools
+            </div>
+
+            <a
+              href="https://drive.google.com/file/d/1tKoenGyysElB78oQ3umqvvAiXr5cyxkm/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="credential-link">
+              View Certificate ↗
+            </a>
+
+          </div>
+
+        </article>
+
+
+        <!-- HACKATHON -->
+
+        <article class="credential reveal">
+
+          <div class="credential-icon">
+            🏆
+          </div>
+
+          <div>
+
+            <div class="credential-title">
+              Top 5 Finalist — Build With AI Hackathon
+            </div>
+
+            <div class="credential-sub">
+              Among 50+ competing teams ·
+              AI/data solution design
+            </div>
+
+            <a
+              href="https://drive.google.com/file/d/1SjG8S4w8LjUHaOlBE8cvHgDgdVqnzLBY/view?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="credential-link">
+              View Proof ↗
+            </a>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+<section class="content-section" id="contact">
+
+      <div class="contact-box reveal">
+
+        <div class="section-label">
+          Get in touch
+        </div>
+
+        <h2>
+          Let's turn data into<br>
+          <span style="color:var(--purple)">something useful.</span>
+        </h2>
+
+        <p class="contact-text">
+          Open to Data Analyst, Business Intelligence, MIS and
+          analytics opportunities where I can contribute through
+          SQL, Python, Power BI and business-focused analysis.
+        </p>
+
+
+        <div class="contact-links">
+
+          <!-- EMAIL -->
+
+          <a
+            href="mailto:ayazxalam@gmail.com"
+            class="contact-chip">
+            ✉️ ayazxalam@gmail.com
+          </a>
+
+
+          <!-- LINKEDIN -->
+
+          <a
+            href="https://www.linkedin.com/in/ayaz-alam-ab0b69312/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-chip">
+            💼 LinkedIn
+          </a>
+
+
+          <!-- GITHUB -->
+
+          <a
+            href="https://github.com/ayazcse"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-chip">
+            ⌘ GitHub
+          </a>
+
+
+          <!-- PHONE -->
+
+          <a
+            href="tel:+919142785551"
+            class="contact-chip">
+            📞 +91 91427 85551
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
 </main>
 <footer>
 
@@ -2291,13 +3596,7 @@
     </div>
 
   </footer>
-
-
-  <!-- =======================================================
-       JAVASCRIPT
-  ======================================================== -->
-
-  <script>
+<script>
 
     /* ---------------------------------------------
        NAVBAR ON SCROLL
@@ -2595,7 +3894,27 @@
       draw();
     })();
 
-</script>
 
+    // Cinematic scroll progress and active section navigation.
+    const progressBar = document.getElementById("cinemaProgress");
+    const sectionLinks = [...document.querySelectorAll(".section-nav a")];
+    const topLinks = [...document.querySelectorAll(".nav-links a")];
+    function updatePortfolioProgress(){
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      if(progressBar) progressBar.style.width = progress + "%";
+    }
+    window.addEventListener("scroll", updatePortfolioProgress, {passive:true});
+    updatePortfolioProgress();
+    const sectionObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting) return;
+        const id = entry.target.id;
+        sectionLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+id));
+        topLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+id));
+      });
+    },{rootMargin:"-38% 0px -48% 0px",threshold:0});
+    document.querySelectorAll("section[id]").forEach(section=>sectionObserver.observe(section));
+</script>
 </body>
 </html>
