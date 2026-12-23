@@ -1490,7 +1490,7 @@
       color: var(--text);
     }
 
-    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:radial-gradient(ellipse at 18% 16%,rgba(124,106,247,.17),transparent 34%),radial-gradient(ellipse at 82% 48%,rgba(77,217,172,.10),transparent 32%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,52px 52px,52px 52px;mask-image:linear-gradient(to bottom,black,transparent 88%);}
+    body::before, body::after{display:none !important;content:none !important;}
     .project-card,.experience-card,.skill-card,.credential,.contact-box{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
     .project-card{isolation:isolate}.project-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(125deg,rgba(124,106,247,.07),transparent 42%,rgba(77,217,172,.045));transition:opacity .35s ease}.project-card:hover::after{opacity:1}
     .project-card .dashboard-preview{transition:transform .35s ease,border-color .35s ease}.project-card:hover .dashboard-preview{transform:translateY(-2px);border-color:rgba(124,106,247,.28)}
@@ -2136,7 +2136,7 @@
     body{background-color:#070811}
     body:before{opacity:.045}
     .cinema-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:10000;background:linear-gradient(90deg,#58e6c1,#8b7cff,#d28cff);box-shadow:0 0 18px rgba(139,124,255,.65)}
-    .cinema-noise{display:none !important}
+    .cinema-noise{display:none !important} .data-orbit-canvas{background:transparent !important;mix-blend-mode:normal !important}
     nav{height:78px;background:rgba(7,8,17,.72);border-bottom:1px solid rgba(184,175,255,.09)}
     .nav-logo{font-size:1.5rem;letter-spacing:-.07em}
     .nav-logo span{color:var(--cyan)}
