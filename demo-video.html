@@ -4011,6 +4011,9 @@
               status.textContent = "Please use the video play control.";
             }
           }
+        } else if (video.muted) {
+          video.muted = false;
+          status.textContent = "Sound on · Enjoy the introduction";
         } else {
           video.pause();
         }
