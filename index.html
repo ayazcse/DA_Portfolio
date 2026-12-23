@@ -4020,6 +4020,7 @@
       const closeMobile = () => {
         video.pause();
         modal.classList.remove("is-open","is-paused");
+        document.body.style.overflow = "";
         if (inModal) {
           ring.appendChild(video);
           inModal = false;
