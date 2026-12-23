@@ -2211,6 +2211,22 @@
     .experience-card:hover {
       transform: translateY(-5px) !important;
     }
+
+    /* Experience scroll-reveal fix: use opacity only in this section.
+       The translateY transform on large reveal cards was creating a
+       Chromium compositing layer that appeared as a moving dark band. */
+    #experience .reveal,
+    #experience .reveal.visible {
+      transform: none !important;
+      will-change: opacity;
+    }
+    #experience .reveal {
+      opacity: 0;
+      transition: opacity .55s ease !important;
+    }
+    #experience .reveal.visible {
+      opacity: 1;
+    }
 </style>
 </head>
 <body>
