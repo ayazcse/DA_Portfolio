@@ -2346,7 +2346,7 @@
         <div class="avatar-area reveal demo-video-area">
           <canvas class="data-orbit-canvas" id="dataOrbit" aria-hidden="true"></canvas>
           <div class="avatar-ring">
-            <video id="demoIntroVideo" class="avatar-img demo-intro-video" playsinline autoplay muted preload="auto" poster="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.jpeg?Expires=1798675200&Signature=dVHIVBiR18cqnKT8jeKty6bEK~VgGZ34ZF0-Jk7328udvi3UI0dCRyaCv64ZBnlm2i4WbWKce7hWc1gAvulNP9pFEclS~JxIvSxzje8MMWBKiMT4kBHdQ6HFZvBe6hipS6BauxzRUgiZ0zgUS67gYdFRAVp~x8Rkj4q0DI7OHTl0ItYa2ACe06e9PQOF5H0FOuLs59xvhgH~jPr3y6apW3yD1kFpKvlGZoQTBvynGwIFXmykp6aJ2-bQxNeiLivK2VZXUpHSME2t5Tj64qmFdwuqC8XX-v743vbmTiskdWduvBgCoiOcAqxctC5sKdn0yAtLxlkHPfLp5f6BHZZLeg__&Key-Pair-Id=K3H8X2ML80PLF9">
+            <video id="demoIntroVideo" class="avatar-img demo-intro-video" playsinline muted preload="metadata" poster="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.jpeg?Expires=1798675200&Signature=dVHIVBiR18cqnKT8jeKty6bEK~VgGZ34ZF0-Jk7328udvi3UI0dCRyaCv64ZBnlm2i4WbWKce7hWc1gAvulNP9pFEclS~JxIvSxzje8MMWBKiMT4kBHdQ6HFZvBe6hipS6BauxzRUgiZ0zgUS67gYdFRAVp~x8Rkj4q0DI7OHTl0ItYa2ACe06e9PQOF5H0FOuLs59xvhgH~jPr3y6apW3yD1kFpKvlGZoQTBvynGwIFXmykp6aJ2-bQxNeiLivK2VZXUpHSME2t5Tj64qmFdwuqC8XX-v743vbmTiskdWduvBgCoiOcAqxctC5sKdn0yAtLxlkHPfLp5f6BHZZLeg__&Key-Pair-Id=K3H8X2ML80PLF9">
               <source src="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.mp4?Expires=1798675200&Signature=MOSHXGc6bzRcgqAd5lLavRyNVLaxXbEahLE0Qa-V1T4fBMIvzJ42CDyRv0BVRtEb1T2mCAXPtJlpdMUUdPa-LVIm5WrBHNUYHKYNotS3I8~MnZ6J7LSDAnvxaqTw8~yj6udVHVMULhRwh0xs7lkpKOF4JPcmQZaJPASgOiiLoZxDqrxmYSy8LEsIXxj2RCKRr2wvSDSbDSeNBLpOJCiJUKzSqdxrMuykJKyVyGfW3ez8DMyip1SqybxZWlsW-mE8LegeBK8IKZIXSkMUQaFjlsYxx2GFkHU9c3QMH5qjYFDAhiqCD8JU~KUAdo7SKtTuHvL4ghShVP4OjG3ifYFBzw__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
             </video>
           </div>
@@ -3978,18 +3978,12 @@
       };
       button.addEventListener("click", async () => {
         if (video.paused) {
-          try {
-            video.muted = false;
-            await video.play();
-          } catch (error) {
-            video.muted = true;
-            try { await video.play(); } catch (_) {
-              status.textContent = "Please use the video play control.";
-            }
-          }
-        } else if (video.muted) {
           video.muted = false;
-          status.textContent = "Sound on · Enjoy the introduction";
+          try {
+            await video.play();
+          } catch (_) {
+            status.textContent = "Video could not start. Please try again.";
+          }
         } else {
           video.pause();
         }
@@ -4007,12 +4001,8 @@
         if (!video.muted && video.volume > 0) status.textContent = "Sound on · Enjoy the introduction";
       });
       video.muted = true;
-      const attemptAutoplay = video.play();
-      if (attemptAutoplay && typeof attemptAutoplay.catch === "function") {
-        attemptAutoplay.catch(() => {
-          status.textContent = "Click Play intro to start with sound";
-        });
-      }
+      video.pause();
+      status.textContent = "Click Play intro to start with sound";
     })();
 
 </script>
