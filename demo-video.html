@@ -2360,7 +2360,7 @@
             <video id="demoIntroVideo" class="avatar-img demo-intro-video" playsinline preload="metadata">
               <source src="https://files2.heygen.ai/blackbox/a1b5d86356ef42b38ee1d6f9ac1042b3/01530de8db384caea38110a79f807331.mp4?Expires=1798126523&Signature=d9rCiu9UPnytpucUp1fKU7AGig~ve7Mo~F8Pk7gYQxOt2I0gnfk1DT-qz517iauQpW~UsyDRarFCUqqbuG-fEdol~OuDdsjR7p0JRqTL-zeIvR6F2GAEjFGxhIczprFgpqLzjkmVHrN3c~pACDNh5a13P3nsqw-Z0V9iNRpursNpxeugJT-~I9aHpyvhxurqD3WJ0CHrOgf5twFWMCTISYjlxzjwTjgwn3QvUH9Gn6O3cwhVY3gMN~~iZozyD2AbSpu3S1pGMRjzOzMN2YFVATLuIlsANoJABVsr4ahA517Ory1m4U96oojn-8Xk3Xk9gHYCUX6gTKYJSpgL8VJPgw__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
             </video>
-          </div>>
+          </div>
           <div class="orbit-dot"></div>
           <div class="floating-card fc-one"><div class="fc-icon">⌘</div><div><div class="fc-title">Core Query</div><div class="fc-value">SQL + PostgreSQL</div></div></div>
           <div class="floating-card fc-two"><div class="fc-icon">▦</div><div><div class="fc-title">BI Stack</div><div class="fc-value">Power BI · DAX</div></div></div>
@@ -3985,6 +3985,7 @@
         if (!video.paused) { video.pause(); return; }
         try {
           video.muted = false;
+          // Resume from the exact paused position; only restart after the video has ended.
           if (video.ended) video.currentTime = 0;
           await video.play();
           showVideo();
@@ -3995,9 +3996,11 @@
       video.addEventListener("play", showVideo);
       video.addEventListener("pause", () => {
         if (!video.ended) {
+          // Crossfade back to the original portrait without resetting playback time.
+          avatar?.classList.remove("is-speaking");
           icon.textContent = "▶";
           label.textContent = "Resume intro";
-          status.textContent = "Introduction paused";
+          status.textContent = "Paused · press Resume to continue from here";
         }
       });
       video.addEventListener("ended", showPortrait);
