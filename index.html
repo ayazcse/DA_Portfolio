@@ -2216,6 +2216,18 @@
     .voice-intro-button span:first-child { font-size:1.05rem; }
     @media(max-width:900px) { .portfolio-video-area { min-height:440px; } }
     @media(max-width:560px) { .portfolio-video-area { min-height:390px; } .voice-intro-button { min-width:128px; min-height:44px; padding:.7rem .9rem; } }
+
+    /* Mobile intro opens as a focused, full-screen video experience. */
+    .mobile-intro-modal { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:22px; background:rgba(5,6,14,.96); backdrop-filter:blur(18px); }
+    .mobile-intro-modal.is-open { display:flex; }
+    .mobile-intro-stage { position:relative; width:min(100%,560px); display:flex; align-items:center; justify-content:center; }
+    .mobile-intro-stage video { display:block; width:100%; max-height:78vh; height:auto; aspect-ratio:1/1; object-fit:contain; border-radius:24px; background:#080910; box-shadow:0 0 55px rgba(124,106,247,.24); }
+    .mobile-intro-poster { position:absolute; inset:0; display:none; width:100%; height:100%; object-fit:contain; border-radius:24px; background:#080910; }
+    .mobile-intro-modal.is-paused .mobile-intro-poster { display:block; }
+    .mobile-intro-close { position:absolute; top:max(14px,env(safe-area-inset-top)); right:16px; z-index:2; width:46px; height:46px; border:1px solid rgba(255,255,255,.22); border-radius:50%; color:#fff; background:rgba(255,255,255,.1); font-size:26px; cursor:pointer; }
+    .mobile-intro-hint { position:absolute; bottom:max(28px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); color:#fff; font:600 .85rem "DM Sans",sans-serif; white-space:nowrap; opacity:.85; }
+    @media(min-width:851px) { .mobile-intro-modal { display:none!important; } }
+
   </style>
 </head>
 
@@ -3960,8 +3972,8 @@
     })();
 
     /* ---------------------------------------------
-       REAL PORTFOLIO VIDEO INTRO
-       The portrait crossfades into the recorded video on Play.
+       RESPONSIVE PORTFOLIO VIDEO INTRO
+       Mobile: opens a full-screen overlay. Desktop: inline avatar.
     --------------------------------------------- */
     (() => {
       const video = document.getElementById("portfolioIntroVideo");
@@ -3970,52 +3982,130 @@
       const label = document.getElementById("voiceIntroLabel");
       const status = document.getElementById("voiceIntroStatus");
       const avatar = document.querySelector(".portfolio-video-area");
-      if (!video || !button || !icon || !label || !status) return;
+      const ring = document.querySelector(".portfolio-avatar-ring");
+      const portrait = document.querySelector(".portfolio-static-avatar");
+      if (!video || !button || !icon || !label || !status || !ring) return;
 
-      const showVideo = () => {
+      const mobile = window.matchMedia("(max-width: 850px)");
+      const modal = document.createElement("div");
+      modal.className = "mobile-intro-modal";
+      modal.setAttribute("role", "dialog");
+      modal.setAttribute("aria-modal", "true");
+      modal.setAttribute("aria-label", "Ayaz Alam video introduction");
+      modal.innerHTML = '<button class="mobile-intro-close" type="button" aria-label="Close video">×</button><div class="mobile-intro-stage"><img class="mobile-intro-poster" alt="Ayaz Alam portrait"><div class="mobile-intro-hint">Tap Pause to see portrait · Resume to continue</div></div>';
+      document.body.appendChild(modal);
+      const stage = modal.querySelector(".mobile-intro-stage");
+      const poster = modal.querySelector(".mobile-intro-poster");
+      const close = modal.querySelector(".mobile-intro-close");
+      poster.src = portrait?.src || "ayaz-alam.png";
+      const placeholder = document.createComment("video-home");
+      let inModal = false;
+
+      const showPlaying = () => {
+        modal.classList.remove("is-paused");
         avatar?.classList.add("is-speaking");
         icon.textContent = "Ⅱ";
         label.textContent = "Pause intro";
         button.setAttribute("aria-label", "Pause Ayaz's video introduction");
         status.textContent = "Playing your video introduction";
       };
-      const showPortrait = (message = "Tap to watch my video introduction") => {
+      const showPaused = () => {
         avatar?.classList.remove("is-speaking");
+        modal.classList.add("is-paused");
         icon.textContent = "▶";
-        label.textContent = "Play intro";
+        label.textContent = "Resume intro";
+        button.setAttribute("aria-label", "Resume Ayaz's video introduction");
+        status.textContent = "Paused · tap Resume to continue";
+      };
+      const closeMobile = () => {
+        video.pause();
+        modal.classList.remove("is-open","is-paused");
+        if (inModal) {
+          ring.appendChild(video);
+          inModal = false;
+        }
+        avatar?.classList.remove("is-speaking");
+        if (video.ended) video.currentTime = 0;
+        icon.textContent = "▶";
+        label.textContent = video.currentTime > 0 ? "Resume intro" : "Play intro";
+        status.textContent = "Tap to watch my video introduction";
         button.setAttribute("aria-label", "Play Ayaz's video introduction");
-        status.textContent = message;
+      };
+      const openMobile = async () => {
+        if (!inModal) {
+          ring.insertBefore(placeholder, video);
+          stage.insertBefore(video, poster);
+          inModal = true;
+        }
+        modal.classList.add("is-open");
+        modal.classList.remove("is-paused");
+        document.body.style.overflow = "hidden";
+        try {
+          if (video.ended) video.currentTime = 0;
+          await video.play();
+          showPlaying();
+        } catch (error) {
+          modal.classList.add("is-paused");
+          status.textContent = "Video could not load. Please try again.";
+          console.error("Portfolio video playback failed:", error);
+        }
       };
 
       button.addEventListener("click", async () => {
-        if (!video.paused && !video.ended) {
-          video.pause();
+        if (mobile.matches) {
+          if (modal.classList.contains("is-open") && !video.paused) {
+            video.pause();
+            return;
+          }
+          await openMobile();
           return;
         }
+        if (!video.paused && !video.ended) { video.pause(); return; }
         try {
-          video.muted = false;
           if (video.ended) video.currentTime = 0;
           await video.play();
-          showVideo();
         } catch (error) {
-          showPortrait("Video could not load. Please refresh and try again.");
+          status.textContent = "Video could not load. Please try again.";
           console.error("Portfolio video playback failed:", error);
         }
       });
 
-      video.addEventListener("play", showVideo);
+      close.addEventListener("click", () => {
+        closeMobile();
+        document.body.style.overflow = "";
+      });
+      modal.addEventListener("click", event => {
+        if (event.target === modal) {
+          closeMobile();
+          document.body.style.overflow = "";
+        }
+      });
+      video.addEventListener("play", showPlaying);
       video.addEventListener("pause", () => {
-        if (!video.ended) showPortrait("Paused · tap Resume to continue from here");
+        if (!video.ended) {
+          if (mobile.matches && modal.classList.contains("is-open")) showPaused();
+          else {
+            avatar?.classList.remove("is-speaking");
+            icon.textContent = "▶";
+            label.textContent = "Resume intro";
+            status.textContent = "Paused · tap Resume to continue";
+          }
+        }
       });
       video.addEventListener("ended", () => {
         video.currentTime = 0;
-        showPortrait("Introduction finished · Replay anytime");
+        if (mobile.matches) closeMobile();
+        else {
+          avatar?.classList.remove("is-speaking");
+          icon.textContent = "▶";
+          label.textContent = "Play intro";
+          status.textContent = "Introduction finished · Replay anytime";
+        }
       });
       video.addEventListener("error", () => {
-        showPortrait("Video link unavailable. Please refresh and try again.");
+        status.textContent = "Video link unavailable. Please refresh and try again.";
       });
-      video.muted = true;
-      video.pause();
+      window.addEventListener("pagehide", () => video.pause());
     })();
 
 </script>
