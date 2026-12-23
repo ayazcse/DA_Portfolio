@@ -4025,6 +4025,74 @@
       });
     })();
 
+
+    /* ---------------------------------------------
+       SUBTLE INTERFACE SOUNDS
+       Soft hover tick, tactile click, and a brighter
+       navigation/open chime. Starts only after a user gesture.
+    --------------------------------------------- */
+    (() => {
+      let audioContext = null;
+      let soundReady = false;
+      const interactive = 'a, button, [role="button"], .skill-card, .project-card, .credential, .floating-card, .contact-chip';
+
+      function unlockAudio() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioContext) audioContext = new AudioContextClass();
+        if (audioContext.state === "suspended") audioContext.resume();
+        soundReady = true;
+      }
+
+      function tone(frequency, duration, volume, type, endFrequency) {
+        if (!soundReady || !audioContext) return;
+        const now = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = type || "sine";
+        oscillator.frequency.setValueAtTime(frequency, now);
+        if (endFrequency) {
+          oscillator.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + duration + 0.015);
+      }
+
+      function playUiSound(kind) {
+        if (kind === "hover") {
+          tone(720, 0.045, 0.018, "sine", 900);
+        } else if (kind === "click") {
+          tone(460, 0.075, 0.035, "triangle", 320);
+        } else if (kind === "open") {
+          tone(520, 0.07, 0.026, "sine", 760);
+          window.setTimeout(() => tone(780, 0.09, 0.018, "sine", 980), 55);
+        }
+      }
+
+      document.addEventListener("pointerdown", unlockAudio, { capture: true, passive: true, once: true });
+      document.addEventListener("keydown", unlockAudio, { capture: true, once: true });
+
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.addEventListener("pointerover", (event) => {
+          const target = event.target.closest(interactive);
+          if (!target || target.contains(event.relatedTarget)) return;
+          playUiSound("hover");
+        }, { passive: true });
+      }
+
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest(interactive);
+        if (!target) return;
+        const opensSection = target.matches('a[href^="#"]');
+        playUiSound(opensSection ? "open" : "click");
+      }, true);
+    })();
+
 </script>
 
 </body>
