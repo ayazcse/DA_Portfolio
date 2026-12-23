@@ -591,6 +591,33 @@
       to { transform: rotate(5deg) scale(1.015); opacity: 1; }
     }
 
+    .avatar-area.is-speaking .avatar-ring {
+      animation: voicePresence 1.25s ease-in-out infinite alternate;
+      border-color: rgba(77,217,172,.58);
+      box-shadow: 0 0 0 12px rgba(77,217,172,.045), 0 0 82px rgba(77,217,172,.18), inset 0 0 50px rgba(124,106,247,.08);
+    }
+    .avatar-area.is-speaking .avatar-ring::before {
+      border-color: rgba(77,217,172,.52);
+      animation-duration: 5s;
+    }
+    .avatar-area.is-speaking .avatar-ring::after {
+      border-color: rgba(77,217,172,.32);
+      animation-duration: 3.5s;
+    }
+    .avatar-area.is-speaking .orbit-dot {
+      animation: pulse 0.75s ease-in-out infinite alternate;
+    }
+    @keyframes voicePresence {
+      from { transform: scale(1); filter: brightness(1); }
+      to { transform: scale(1.018); filter: brightness(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-area.is-speaking .avatar-ring,
+      .avatar-area.is-speaking .avatar-ring::before,
+      .avatar-area.is-speaking .avatar-ring::after,
+      .avatar-area.is-speaking .orbit-dot { animation: none !important; }
+    }
+
     .avatar-img {
       width: 330px;
       height: 330px;
@@ -3971,7 +3998,7 @@
         return;
       }
 
-      const intro = "Hi, I'm Ayaz Alam, a Computer Science graduate with a strong interest in data analytics and business intelligence. I enjoy using Python, SQL and Power BI to turn raw data into clear, useful insights. I've worked on practical projects involving dashboards, data pipelines and predictive analytics. Thanks for visiting my portfolio. I invite you to explore my work and get in touch.";
+      const intro = "Hi, I'm Ayaz Alam, a Computer Science graduate and an aspiring Data Analyst. I have over two years of hands-on practice in analytics through internships and practical projects. I work with Python, SQL, Power BI, Excel and PostgreSQL to clean data, build dashboards and create useful reports. My projects include SupplyIQ, where I explored supply chain risk and demand forecasting, and MaintainIQ, focused on predictive maintenance. I can help your team reduce manual reporting, improve data quality and turn business data into clear decisions. I learn quickly, solve problems step by step and take ownership of my work. If you are looking for someone who can turn data into practical business value, I would love to contribute. Thank you for visiting my portfolio.";
       let speaking = false;
       let paused = false;
       let utterance = null;
@@ -3989,6 +4016,7 @@
       function resetIntro(message) {
         speaking = false;
         paused = false;
+        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
         utterance = null;
         icon.textContent = "▶";
         label.textContent = "Play intro";
@@ -4000,6 +4028,7 @@
         if (paused) {
           window.speechSynthesis.resume();
           paused = false;
+          document.querySelector(".avatar-area")?.classList.add("is-speaking");
           icon.textContent = "Ⅱ";
           label.textContent = "Pause";
           status.textContent = "Playing your introduction";
@@ -4008,6 +4037,7 @@
         if (speaking) {
           window.speechSynthesis.pause();
           paused = true;
+          document.querySelector(".avatar-area")?.classList.remove("is-speaking");
           icon.textContent = "▶";
           label.textContent = "Resume";
           status.textContent = "Introduction paused";
@@ -4026,6 +4056,7 @@
         utterance.onstart = () => {
           speaking = true;
           paused = false;
+          document.querySelector(".avatar-area")?.classList.add("is-speaking");
           icon.textContent = "Ⅱ";
           label.textContent = "Pause";
           status.textContent = "Playing your introduction";
