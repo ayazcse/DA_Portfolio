@@ -2197,10 +2197,20 @@
 
   
     /* DEMO ONLY: keep the original avatar composition; the video replaces only the portrait. */
-    .demo-video-area { min-height:530px; }
-    .demo-video-area .avatar-ring { overflow:hidden; }
-    .demo-video-area .demo-intro-video { display:block; width:100%; height:100%; object-fit:cover; object-position:center 25%; border:0; border-radius:50%; background:#101018; transform:none!important; }
-    .demo-video-area .avatar-ring::after { content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 35px rgba(124,106,247,.18); pointer-events:none; }
+    .demo-video-area { min-height:530px; isolation:isolate; }
+    .demo-video-area::before,.demo-video-area::after { content:""; position:absolute; z-index:0; left:50%; top:48%; width:390px; height:390px; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; }
+    .demo-video-area::before { background:conic-gradient(from 0deg,transparent 0 18%,rgba(124,106,247,.23) 26%,transparent 38% 58%,rgba(77,217,172,.2) 70%,transparent 82%); filter:blur(20px); animation:demoGlowSpin 18s linear infinite; }
+    .demo-video-area::after { width:450px; height:450px; border:1px dashed rgba(124,106,247,.2); box-shadow:0 0 55px rgba(77,217,172,.08),inset 0 0 45px rgba(124,106,247,.08); animation:demoHalo 12s ease-in-out infinite alternate; }
+    .demo-video-area .avatar-ring { overflow:hidden; z-index:2; }
+    .demo-video-area .demo-static-avatar,.demo-video-area .demo-intro-video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center 25%; border:0; border-radius:50%; background:#101018; transition:opacity .65s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .65s ease; }
+    .demo-video-area .demo-static-avatar { opacity:1; transform:scale(1); z-index:2; }
+    .demo-video-area .demo-intro-video { opacity:0; transform:scale(.88)!important; z-index:3; pointer-events:none; }
+    .demo-video-area.is-speaking .demo-static-avatar { opacity:0; transform:scale(1.08); filter:blur(8px); }
+    .demo-video-area.is-speaking .demo-intro-video { opacity:1; transform:scale(1)!important; }
+    .demo-video-area .avatar-ring::after { content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 35px rgba(124,106,247,.18); pointer-events:none; z-index:4; }
+    @keyframes demoGlowSpin { to { rotate:360deg; } }
+    @keyframes demoHalo { from { scale:.94; opacity:.55; } to { scale:1.06; opacity:1; } }
+    @media(prefers-reduced-motion:reduce) { .demo-video-area::before,.demo-video-area::after { animation:none; } .demo-video-area .demo-static-avatar,.demo-video-area .demo-intro-video { transition:none; } }
     .voice-intro-button { min-width:150px; min-height:50px; padding:.85rem 1.35rem; font-size:.92rem; font-weight:800; border:1px solid rgba(77,217,172,.8); background:linear-gradient(110deg,rgba(124,106,247,.32),rgba(77,217,172,.16)); box-shadow:0 0 0 4px rgba(77,217,172,.08),0 0 28px rgba(124,106,247,.25); transition:transform .2s ease,box-shadow .2s ease,background .2s ease; }
     .voice-intro-button:hover { transform:translateY(-2px) scale(1.035); box-shadow:0 0 0 5px rgba(77,217,172,.12),0 0 38px rgba(124,106,247,.38); background:linear-gradient(110deg,rgba(124,106,247,.48),rgba(77,217,172,.24)); }
     .voice-intro-button span:first-child { font-size:1.05rem; }
@@ -2345,11 +2355,12 @@
         <!-- RIGHT / ORIGINAL AVATAR LAYOUT WITH VIDEO IN PLACE OF DP -->
         <div class="avatar-area reveal demo-video-area">
           <canvas class="data-orbit-canvas" id="dataOrbit" aria-hidden="true"></canvas>
-          <div class="avatar-ring">
-            <video id="demoIntroVideo" class="avatar-img demo-intro-video" playsinline muted preload="metadata" poster="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.jpeg?Expires=1798675200&Signature=dVHIVBiR18cqnKT8jeKty6bEK~VgGZ34ZF0-Jk7328udvi3UI0dCRyaCv64ZBnlm2i4WbWKce7hWc1gAvulNP9pFEclS~JxIvSxzje8MMWBKiMT4kBHdQ6HFZvBe6hipS6BauxzRUgiZ0zgUS67gYdFRAVp~x8Rkj4q0DI7OHTl0ItYa2ACe06e9PQOF5H0FOuLs59xvhgH~jPr3y6apW3yD1kFpKvlGZoQTBvynGwIFXmykp6aJ2-bQxNeiLivK2VZXUpHSME2t5Tj64qmFdwuqC8XX-v743vbmTiskdWduvBgCoiOcAqxctC5sKdn0yAtLxlkHPfLp5f6BHZZLeg__&Key-Pair-Id=K3H8X2ML80PLF9">
+          <div class="avatar-ring demo-avatar-ring">
+            <img src="ayaz-alam.png" alt="Ayaz Alam" class="avatar-img demo-static-avatar">
+            <video id="demoIntroVideo" class="avatar-img demo-intro-video" playsinline preload="metadata">
               <source src="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.mp4?Expires=1798675200&Signature=MOSHXGc6bzRcgqAd5lLavRyNVLaxXbEahLE0Qa-V1T4fBMIvzJ42CDyRv0BVRtEb1T2mCAXPtJlpdMUUdPa-LVIm5WrBHNUYHKYNotS3I8~MnZ6J7LSDAnvxaqTw8~yj6udVHVMULhRwh0xs7lkpKOF4JPcmQZaJPASgOiiLoZxDqrxmYSy8LEsIXxj2RCKRr2wvSDSbDSeNBLpOJCiJUKzSqdxrMuykJKyVyGfW3ez8DMyip1SqybxZWlsW-mE8LegeBK8IKZIXSkMUQaFjlsYxx2GFkHU9c3QMH5qjYFDAhiqCD8JU~KUAdo7SKtTuHvL4ghShVP4OjG3ifYFBzw__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
             </video>
-          </div>
+          </div>>
           <div class="orbit-dot"></div>
           <div class="floating-card fc-one"><div class="fc-icon">⌘</div><div><div class="fc-title">Core Query</div><div class="fc-value">SQL + PostgreSQL</div></div></div>
           <div class="floating-card fc-two"><div class="fc-icon">▦</div><div><div class="fc-title">BI Stack</div><div class="fc-value">Power BI · DAX</div></div></div>
@@ -3949,62 +3960,51 @@
       draw();
     })();
 
-    /* ---------------------------------------------
-       VIDEO INTRO — shared by the Play intro button
-       Autoplay is muted because browsers block audible autoplay.
-    --------------------------------------------- */
+    /* Click-to-transform portrait into the talking intro video. */
     (() => {
       const video = document.getElementById("demoIntroVideo");
       const button = document.getElementById("voiceIntroButton");
       const icon = document.getElementById("voiceIntroIcon");
       const label = document.getElementById("voiceIntroLabel");
       const status = document.getElementById("voiceIntroStatus");
-      const shell = document.querySelector(".demo-video-shell");
+      const avatar = document.querySelector(".demo-video-area");
       if (!video || !button) return;
-
-      const setPlaying = () => {
-        shell?.classList.add("is-playing");
+      const showVideo = () => {
+        avatar?.classList.add("is-speaking");
         icon.textContent = "Ⅱ";
         label.textContent = "Pause intro";
         status.textContent = "Playing your video introduction";
-        document.querySelector(".avatar-area")?.classList.add("is-speaking");
       };
-      const setPaused = () => {
-        shell?.classList.remove("is-playing");
+      const showPortrait = () => {
+        avatar?.classList.remove("is-speaking");
         icon.textContent = "▶";
         label.textContent = "Play intro";
-        status.textContent = "Video paused · Click to continue";
-        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
+        status.textContent = "Click to hear my introduction";
       };
       button.addEventListener("click", async () => {
-        if (video.paused) {
+        if (!video.paused) { video.pause(); return; }
+        try {
           video.muted = false;
-          try {
-            await video.play();
-          } catch (_) {
-            status.textContent = "Video could not start. Please try again.";
-          }
-        } else {
-          video.pause();
+          if (video.ended) video.currentTime = 0;
+          await video.play();
+          showVideo();
+        } catch (_) {
+          status.textContent = "Could not start video. Please click Play intro again.";
         }
       });
-      video.addEventListener("play", setPlaying);
-      video.addEventListener("pause", setPaused);
-      video.addEventListener("ended", () => {
-        shell?.classList.remove("is-playing");
-        icon.textContent = "↻";
-        label.textContent = "Replay intro";
-        status.textContent = "Introduction finished · Replay anytime";
-        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
+      video.addEventListener("play", showVideo);
+      video.addEventListener("pause", () => {
+        if (!video.ended) {
+          icon.textContent = "▶";
+          label.textContent = "Resume intro";
+          status.textContent = "Introduction paused";
+        }
       });
-      video.addEventListener("volumechange", () => {
-        if (!video.muted && video.volume > 0) status.textContent = "Sound on · Enjoy the introduction";
-      });
+      video.addEventListener("ended", showPortrait);
       video.muted = true;
       video.pause();
-      status.textContent = "Click Play intro to start with sound";
+      status.textContent = "Click to hear my introduction";
     })();
-
 </script>
 
 </body>
