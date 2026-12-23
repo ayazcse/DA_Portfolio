@@ -2195,6 +2195,27 @@
       .voice-intro-note { font-size: .62rem; }
     }
 
+
+    /* DEMO ONLY: keep the original avatar composition; the video replaces only the portrait. */
+    .portfolio-video-area { min-height:530px; isolation:isolate; }
+    .portfolio-video-area::before,.portfolio-video-area::after { content:""; position:absolute; z-index:0; left:50%; top:48%; width:390px; height:390px; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; }
+    .portfolio-video-area::before { background:conic-gradient(from 0deg,transparent 0 18%,rgba(124,106,247,.23) 26%,transparent 38% 58%,rgba(77,217,172,.2) 70%,transparent 82%); filter:blur(20px); animation:demoGlowSpin 18s linear infinite; }
+    .portfolio-video-area::after { width:450px; height:450px; border:1px dashed rgba(124,106,247,.2); box-shadow:0 0 55px rgba(77,217,172,.08),inset 0 0 45px rgba(124,106,247,.08); animation:demoHalo 12s ease-in-out infinite alternate; }
+    .portfolio-video-area .avatar-ring { overflow:hidden; z-index:2; }
+    .portfolio-video-area .portfolio-static-avatar,.portfolio-video-area .portfolio-intro-video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center 25%; border:0; border-radius:50%; background:#101018; transition:opacity .65s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .65s ease; }
+    .portfolio-video-area .portfolio-static-avatar { opacity:1; transform:scale(1); z-index:2; }
+    .portfolio-video-area .portfolio-intro-video { opacity:0; transform:scale(.88)!important; z-index:3; pointer-events:none; }
+    .portfolio-video-area.is-speaking .portfolio-static-avatar { opacity:0; transform:scale(1.08); filter:blur(8px); }
+    .portfolio-video-area.is-speaking .portfolio-intro-video { opacity:1; transform:scale(1)!important; }
+    .portfolio-video-area .avatar-ring::after { content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 35px rgba(124,106,247,.18); pointer-events:none; z-index:4; }
+    @keyframes demoGlowSpin { to { rotate:360deg; } }
+    @keyframes demoHalo { from { scale:.94; opacity:.55; } to { scale:1.06; opacity:1; } }
+    @media(prefers-reduced-motion:reduce) { .portfolio-video-area::before,.portfolio-video-area::after { animation:none; } .portfolio-video-area .portfolio-static-avatar,.portfolio-video-area .portfolio-intro-video { transition:none; } }
+    .voice-intro-button { min-width:150px; min-height:50px; padding:.85rem 1.35rem; font-size:.92rem; font-weight:800; border:1px solid rgba(77,217,172,.8); background:linear-gradient(110deg,rgba(124,106,247,.32),rgba(77,217,172,.16)); box-shadow:0 0 0 4px rgba(77,217,172,.08),0 0 28px rgba(124,106,247,.25); transition:transform .2s ease,box-shadow .2s ease,background .2s ease; }
+    .voice-intro-button:hover { transform:translateY(-2px) scale(1.035); box-shadow:0 0 0 5px rgba(77,217,172,.12),0 0 38px rgba(124,106,247,.38); background:linear-gradient(110deg,rgba(124,106,247,.48),rgba(77,217,172,.24)); }
+    .voice-intro-button span:first-child { font-size:1.05rem; }
+    @media(max-width:900px) { .portfolio-video-area { min-height:440px; } }
+    @media(max-width:560px) { .portfolio-video-area { min-height:390px; } .voice-intro-button { min-width:128px; min-height:44px; padding:.7rem .9rem; } }
   </style>
 </head>
 
@@ -2273,7 +2294,7 @@
             <div class="voice-intro-copy">
               <span class="voice-intro-eyebrow">A quick hello</span>
               <strong>Hear my introduction</strong>
-              <span class="voice-intro-note" id="voiceIntroStatus" aria-live="polite">Tap to hear my 35-second video introduction</span>
+              <span class="voice-intro-note" id="voiceIntroStatus" aria-live="polite">Tap to watch my 35-second video introduction</span>
             </div>
             <button class="voice-intro-button" id="voiceIntroButton" type="button" aria-label="Play Ayaz's introduction">
               <span id="voiceIntroIcon" aria-hidden="true">▶</span>
@@ -2331,59 +2352,18 @@
 
         <!-- RIGHT / AVATAR -->
 
-        <div class="avatar-area reveal">
-
+        <div class="avatar-area reveal portfolio-video-area">
           <canvas class="data-orbit-canvas" id="dataOrbit" aria-hidden="true"></canvas>
-
-          <div class="avatar-ring">
-
-            <img
-              src="ayaz-alam.png"
-              alt="Ayaz Alam — Data Analyst"
-              class="avatar-img"
-              onerror="this.style.opacity='0.15';"
-            >
-
+          <div class="avatar-ring portfolio-avatar-ring">
+            <img src="ayaz-alam.png" alt="Ayaz Alam" class="avatar-img portfolio-static-avatar">
+            <video id="portfolioIntroVideo" class="avatar-img portfolio-intro-video" playsinline webkit-playsinline preload="metadata">
+              <source src="https://files2.heygen.ai/blackbox/a1b5d86356ef42b38ee1d6f9ac1042b3/01530de8db384caea38110a79f807331.mp4?Expires=1798126774&Signature=OiWhfmNwqRG8HIGXaLua7JKTC-y1DEDcc8Q6x0EjcML3-98ojs26~MzWfB~y7FUcbrCLRhAHVXTzC5YDnJCgCYtnjXu7mhkYSaZtvqDzI2e2xFjC4gahpbPyQugKZ95fgounBjKpikRy34wj7txYNiYWOrVywFGerDA73XHN8IgGFb0z7rNGHRvZdDAUiREw~grfaF1EYGS1-JVvqy9eg0ZkaqTqfZNamE-eguZXh9x-sFMe1LV8E5VvRufYcbnK~~l-7przQ-PK~UnSHEemoWNJV9qXrKZOvP2zu44US635GaRDffjAu8edUYqzZ~HpTO89h2D70orDmjuH0HK8lQ__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
+            </video>
           </div>
-
           <div class="orbit-dot"></div>
-
-
-          <div class="floating-card fc-one">
-
-            <div class="fc-icon">⌘</div>
-
-            <div>
-              <div class="fc-title">Core Query</div>
-              <div class="fc-value">SQL + PostgreSQL</div>
-            </div>
-
-          </div>
-
-
-          <div class="floating-card fc-two">
-
-            <div class="fc-icon">▦</div>
-
-            <div>
-              <div class="fc-title">BI Stack</div>
-              <div class="fc-value">Power BI · DAX</div>
-            </div>
-
-          </div>
-
-
-          <div class="floating-card fc-three">
-
-            <div class="fc-icon">↗</div>
-
-            <div>
-              <div class="fc-title">Analytics</div>
-              <div class="fc-value">Python · Pandas</div>
-            </div>
-
-          </div>
-
+          <div class="floating-card fc-one"><div class="fc-icon">⌘</div><div><div class="fc-title">Core Query</div><div class="fc-value">SQL + PostgreSQL</div></div></div>
+          <div class="floating-card fc-two"><div class="fc-icon">▦</div><div><div class="fc-title">BI Stack</div><div class="fc-value">Power BI · DAX</div></div></div>
+          <div class="floating-card fc-three"><div class="fc-icon">↗</div><div><div class="fc-title">Analytics</div><div class="fc-value">Python · Pandas</div></div></div>
         </div>
 
       </div>
@@ -3980,59 +3960,62 @@
     })();
 
     /* ---------------------------------------------
-       REAL PORTFOLIO VIDEO AUDIO
-       User-initiated playback works on mobile browsers.
+       REAL PORTFOLIO VIDEO INTRO
+       The portrait crossfades into the recorded video on Play.
     --------------------------------------------- */
     (() => {
+      const video = document.getElementById("portfolioIntroVideo");
       const button = document.getElementById("voiceIntroButton");
       const icon = document.getElementById("voiceIntroIcon");
       const label = document.getElementById("voiceIntroLabel");
       const status = document.getElementById("voiceIntroStatus");
-      if (!button || !icon || !label || !status) return;
+      const avatar = document.querySelector(".portfolio-video-area");
+      if (!video || !button || !icon || !label || !status) return;
 
-      const introAudio = new Audio("https://files2.heygen.ai/blackbox/a1b5d86356ef42b38ee1d6f9ac1042b3/01530de8db384caea38110a79f807331.mp4?Expires=1798126774&Signature=OiWhfmNwqRG8HIGXaLua7JKTC-y1DEDcc8Q6x0EjcML3-98ojs26~MzWfB~y7FUcbrCLRhAHVXTzC5YDnJCgCYtnjXu7mhkYSaZtvqDzI2e2xFjC4gahpbPyQugKZ95fgounBjKpikRy34wj7txYNiYWOrVywFGerDA73XHN8IgGFb0z7rNGHRvZdDAUiREw~grfaF1EYGS1-JVvqy9eg0ZkaqTqfZNamE-eguZXh9x-sFMe1LV8E5VvRufYcbnK~~l-7przQ-PK~UnSHEemoWNJV9qXrKZOvP2zu44US635GaRDffjAu8edUYqzZ~HpTO89h2D70orDmjuH0HK8lQ__&Key-Pair-Id=K3H8X2ML80PLF9");
-      introAudio.preload = "none";
-      introAudio.playsInline = true;
-
-      function reset(message) {
+      const showVideo = () => {
+        avatar?.classList.add("is-speaking");
+        icon.textContent = "Ⅱ";
+        label.textContent = "Pause intro";
+        button.setAttribute("aria-label", "Pause Ayaz's video introduction");
+        status.textContent = "Playing your video introduction";
+      };
+      const showPortrait = (message = "Tap to watch my video introduction") => {
+        avatar?.classList.remove("is-speaking");
         icon.textContent = "▶";
         label.textContent = "Play intro";
-        button.setAttribute("aria-label", "Play Ayaz's introduction");
-        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
+        button.setAttribute("aria-label", "Play Ayaz's video introduction");
         status.textContent = message;
-      }
+      };
 
       button.addEventListener("click", async () => {
-        if (!introAudio.paused && !introAudio.ended) {
-          introAudio.pause();
+        if (!video.paused && !video.ended) {
+          video.pause();
           return;
         }
         try {
-          await introAudio.play();
+          video.muted = false;
+          if (video.ended) video.currentTime = 0;
+          await video.play();
+          showVideo();
         } catch (error) {
-          reset("Audio could not load. Please try again.");
-          console.error("Portfolio intro playback failed:", error);
+          showPortrait("Video could not load. Please refresh and try again.");
+          console.error("Portfolio video playback failed:", error);
         }
       });
 
-      introAudio.addEventListener("play", () => {
-        icon.textContent = "Ⅱ";
-        label.textContent = "Pause";
-        button.setAttribute("aria-label", "Pause Ayaz's introduction");
-        status.textContent = "Playing your recorded introduction";
-        document.querySelector(".avatar-area")?.classList.add("is-speaking");
+      video.addEventListener("play", showVideo);
+      video.addEventListener("pause", () => {
+        if (!video.ended) showPortrait("Paused · tap Resume to continue from here");
       });
-      introAudio.addEventListener("pause", () => {
-        if (!introAudio.ended) reset("Paused · tap Play to continue");
+      video.addEventListener("ended", () => {
+        video.currentTime = 0;
+        showPortrait("Introduction finished · Replay anytime");
       });
-      introAudio.addEventListener("ended", () => {
-        introAudio.currentTime = 0;
-        reset("Introduction finished · Replay anytime");
+      video.addEventListener("error", () => {
+        showPortrait("Video link unavailable. Please refresh and try again.");
       });
-      introAudio.addEventListener("error", () => {
-        reset("Audio link unavailable. Please refresh and try again.");
-      });
-      window.addEventListener("pagehide", () => introAudio.pause());
+      video.muted = true;
+      video.pause();
     })();
 
 </script>
