@@ -2196,7 +2196,22 @@
     }
     @media(max-width:420px){.hero{padding-left:5vw;padding-right:5vw}.avatar-area{min-height:340px}.fc-one{top:10px}.fc-two{bottom:75px}.fc-three{bottom:0}.floating-card{padding:.55rem .65rem}.fc-title{font-size:.62rem}.fc-value{font-size:.72rem}}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.cinema-progress{display:none}.section-nav{display:none}}
-  </style>
+  
+    /* Rendering fix: flatten experience cards to prevent Chromium's
+       full-width compositing artifact over the section. */
+    .experience-card {
+      transform: none !important;
+      transform-style: flat !important;
+      backface-visibility: visible !important;
+      -webkit-backface-visibility: visible !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      isolation: isolate;
+    }
+    .experience-card:hover {
+      transform: translateY(-5px) !important;
+    }
+</style>
 </head>
 <body>
 <div class="cinema-progress" id="cinemaProgress"></div><div class="cinema-noise" aria-hidden="true"></div>
