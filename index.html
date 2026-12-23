@@ -2088,6 +2088,44 @@
         transition-duration: .01ms !important;
       }
     }
+  
+
+    /* =========================================================
+       INTERACTIVE 3D DATA ORBIT — original portfolio enhancement
+    ========================================================= */
+    .avatar-area { overflow: visible; }
+    .data-orbit-canvas {
+      position: absolute;
+      inset: -8% -10%;
+      width: 120%; height: 116%;
+      z-index: 0; pointer-events: none;
+      opacity: .95;
+    }
+    .avatar-ring { z-index: 1; }
+    .avatar-area .floating-card, .avatar-area .orbit-dot { z-index: 2; }
+    .hero-kicker { box-shadow: 0 0 28px rgba(124,106,247,.09); }
+    .hero h1 { text-shadow: 0 10px 55px rgba(124,106,247,.10); }
+    .content-section .section-head h2 { text-wrap: balance; }
+    .project-card, .experience-card, .skill-card, .credential, .trust-item {
+      transform-style: preserve-3d;
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    .project-card:hover, .experience-card:hover, .skill-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(124,106,247,.38);
+      box-shadow: 0 22px 65px rgba(0,0,0,.28), 0 0 35px rgba(124,106,247,.07);
+    }
+    .section-label { letter-spacing: .16em; }
+    .divider { opacity: .65; }
+    @media (max-width: 900px) {
+      .data-orbit-canvas { inset: -4% -8%; width: 116%; height: 108%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .data-orbit-canvas { opacity: .35; }
+      .floating-card, .avatar-ring::before, .avatar-area::before { animation: none !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+
   </style>
 </head>
 
@@ -2212,6 +2250,8 @@
         <!-- RIGHT / AVATAR -->
 
         <div class="avatar-area reveal">
+
+          <canvas class="data-orbit-canvas" id="dataOrbit" aria-hidden="true"></canvas>
 
           <div class="avatar-ring">
 
@@ -3756,7 +3796,108 @@
 
       });
 
-  </script>
+  
+
+    /* ---------------------------------------------
+       INTERACTIVE 3D DATA ORBIT
+       Lightweight canvas animation; no paid assets or libraries.
+    --------------------------------------------- */
+    (() => {
+      const canvas = document.getElementById("dataOrbit");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let width = 0, height = 0, dpr = 1, frame = 0;
+      let pointerX = 0, pointerY = 0;
+      const points = [];
+      const count = 190;
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < count; i++) {
+        const y = 1 - (i / (count - 1)) * 2;
+        const radius = Math.sqrt(1 - y * y);
+        const angle = golden * i;
+        points.push({ x: Math.cos(angle) * radius, y, z: Math.sin(angle) * radius });
+      }
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width; height = rect.height;
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const cx = width * .5, cy = height * .5;
+        const radius = Math.min(width, height) * .39;
+        const t = reducedMotion ? .35 : frame * .0022;
+        const ax = pointerY * .22 + .12;
+        const ay = t + pointerX * .32;
+        const projected = points.map((p) => {
+          let x = p.x, y = p.y, z = p.z;
+          const x1 = x * Math.cos(ax) - y * Math.sin(ax);
+          const y1 = x * Math.sin(ax) + y * Math.cos(ax);
+          const z1 = z;
+          const x2 = x1 * Math.cos(ay) + z1 * Math.sin(ay);
+          const z2 = -x1 * Math.sin(ay) + z1 * Math.cos(ay);
+          const perspective = 2.8 / (2.8 - z2 * .45);
+          return { x: cx + x2 * radius * perspective, y: cy + y1 * radius * perspective, z: z2, scale: perspective };
+        });
+        // faint orbital rings
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-.28 + pointerX * .08);
+        ctx.strokeStyle = "rgba(124,106,247,.19)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.13, radius * .38, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.rotate(.72);
+        ctx.strokeStyle = "rgba(77,217,172,.13)";
+        ctx.beginPath(); ctx.ellipse(0, 0, radius * 1.18, radius * .31, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        // connect nearby visible nodes to create a living data mesh
+        for (let i = 0; i < projected.length; i++) {
+          const a = projected[i];
+          if (a.z < -.48) continue;
+          for (let j = i + 1; j < projected.length; j++) {
+            const b = projected[j];
+            if (b.z < -.48) continue;
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < radius * .27) {
+              ctx.strokeStyle = "rgba(151,140,255," + ((1 - distance / (radius * .27)) * .19 * (a.z + 1) / 2) + ")";
+              ctx.lineWidth = .65;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+        }
+        projected.forEach((p, i) => {
+          if (p.z < -.42) return;
+          const pulse = 1 + Math.sin(frame * .025 + i) * .18;
+          const r = (1.05 + (p.z + 1) * .8) * pulse;
+          ctx.fillStyle = i % 7 === 0 ? "rgba(77,217,172,.9)" : "rgba(169,158,249,.78)";
+          ctx.shadowBlur = i % 7 === 0 ? 12 : 8;
+          ctx.shadowColor = i % 7 === 0 ? "#4dd9ac" : "#7c6af7";
+          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.shadowBlur = 0;
+        if (!reducedMotion) { frame++; requestAnimationFrame(draw); }
+      }
+      const area = canvas.closest(".avatar-area");
+      if (area && window.matchMedia("(pointer:fine)").matches) {
+        area.addEventListener("pointermove", (event) => {
+          const rect = area.getBoundingClientRect();
+          pointerX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+          pointerY = ((event.clientY - rect.top) / rect.height - .5) * 2;
+        }, { passive: true });
+        area.addEventListener("pointerleave", () => { pointerX = 0; pointerY = 0; }, { passive: true });
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      draw();
+    })();
+
+</script>
 
 </body>
 </html>
