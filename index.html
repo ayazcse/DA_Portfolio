@@ -2268,6 +2268,19 @@
             develop KPI dashboards and translate complex datasets into business insights.
           </p>
 
+          <div class="voice-intro reveal" id="voiceIntro">
+            <div class="voice-intro-mark" aria-hidden="true">♫</div>
+            <div class="voice-intro-copy">
+              <span class="voice-intro-eyebrow">A quick hello</span>
+              <strong>Hear my introduction</strong>
+              <span class="voice-intro-note" id="voiceIntroStatus" aria-live="polite">Tap to hear my 35-second video introduction</span>
+            </div>
+            <button class="voice-intro-button" id="voiceIntroButton" type="button" aria-label="Play Ayaz's introduction">
+              <span id="voiceIntroIcon" aria-hidden="true">▶</span>
+              <span id="voiceIntroLabel">Play intro</span>
+            </button>
+          </div>
+
           <div class="hero-actions">
 
             <a href="#projects" class="btn btn-primary">
@@ -2282,19 +2295,6 @@
               Download Resume ↗
             </a>
 
-          </div>
-
-          <div class="voice-intro reveal" id="voiceIntro">
-            <div class="voice-intro-mark" aria-hidden="true">♫</div>
-            <div class="voice-intro-copy">
-              <span class="voice-intro-eyebrow">A quick hello</span>
-              <strong>Hear my introduction</strong>
-              <span class="voice-intro-note" id="voiceIntroStatus" aria-live="polite">A short, 25-second introduction</span>
-            </div>
-            <button class="voice-intro-button" id="voiceIntroButton" type="button" aria-label="Play Ayaz's introduction">
-              <span id="voiceIntroIcon" aria-hidden="true">▶</span>
-              <span id="voiceIntroLabel">Play intro</span>
-            </button>
           </div>
 
           <div class="milestone-card reveal">
@@ -3980,94 +3980,59 @@
     })();
 
     /* ---------------------------------------------
-       SPOKEN PORTFOLIO INTRO
-       Uses the browser's built-in speech voice; starts only
-       after the visitor presses Play (no surprise autoplay).
+       REAL PORTFOLIO VIDEO AUDIO
+       User-initiated playback works on mobile browsers.
     --------------------------------------------- */
     (() => {
       const button = document.getElementById("voiceIntroButton");
       const icon = document.getElementById("voiceIntroIcon");
       const label = document.getElementById("voiceIntroLabel");
       const status = document.getElementById("voiceIntroStatus");
-      if (!button || !("speechSynthesis" in window)) {
-        if (button) {
-          button.disabled = true;
-          button.title = "Audio introduction is not supported in this browser.";
-          status.textContent = "Audio intro is not supported in this browser";
-        }
-        return;
-      }
+      if (!button || !icon || !label || !status) return;
 
-      const intro = "Hi, I'm Ayaz Alam, a Computer Science graduate and an aspiring Data Analyst. I have over two years of hands-on practice in analytics through internships and practical projects. I work with Python, SQL, Power BI, Excel and PostgreSQL to clean data, build dashboards and create useful reports. My projects include SupplyIQ, where I explored supply chain risk and demand forecasting, and MaintainIQ, focused on predictive maintenance. I can help your team reduce manual reporting, improve data quality and turn business data into clear decisions. I learn quickly, solve problems step by step and take ownership of my work. If you are looking for someone who can turn data into practical business value, I would love to contribute. Thank you for visiting my portfolio.";
-      let speaking = false;
-      let paused = false;
-      let utterance = null;
+      const introAudio = new Audio("https://files2.heygen.ai/blackbox/a1b5d86356ef42b38ee1d6f9ac1042b3/01530de8db384caea38110a79f807331.mp4?Expires=1798126774&Signature=OiWhfmNwqRG8HIGXaLua7JKTC-y1DEDcc8Q6x0EjcML3-98ojs26~MzWfB~y7FUcbrCLRhAHVXTzC5YDnJCgCYtnjXu7mhkYSaZtvqDzI2e2xFjC4gahpbPyQugKZ95fgounBjKpikRy34wj7txYNiYWOrVywFGerDA73XHN8IgGFb0z7rNGHRvZdDAUiREw~grfaF1EYGS1-JVvqy9eg0ZkaqTqfZNamE-eguZXh9x-sFMe1LV8E5VvRufYcbnK~~l-7przQ-PK~UnSHEemoWNJV9qXrKZOvP2zu44US635GaRDffjAu8edUYqzZ~HpTO89h2D70orDmjuH0HK8lQ__&Key-Pair-Id=K3H8X2ML80PLF9");
+      introAudio.preload = "none";
+      introAudio.playsInline = true;
 
-      function chooseVoice() {
-        const voices = window.speechSynthesis.getVoices();
-        return voices.find(v => /^en-IN$/i.test(v.lang) && /female|zira|heera|priya|neerja/i.test(v.name))
-          || voices.find(v => /^en-IN$/i.test(v.lang))
-          || voices.find(v => /^en-GB$/i.test(v.lang) && /female|libby|sonia/i.test(v.name))
-          || voices.find(v => /^en-US$/i.test(v.lang) && /female|aria|jenny|samantha/i.test(v.name))
-          || voices.find(v => /^en/i.test(v.lang))
-          || null;
-      }
-
-      function resetIntro(message) {
-        speaking = false;
-        paused = false;
-        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
-        utterance = null;
+      function reset(message) {
         icon.textContent = "▶";
         label.textContent = "Play intro";
         button.setAttribute("aria-label", "Play Ayaz's introduction");
-        status.textContent = message || "A short, 25-second introduction";
+        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
+        status.textContent = message;
       }
 
-      button.addEventListener("click", () => {
-        if (paused) {
-          window.speechSynthesis.resume();
-          paused = false;
-          document.querySelector(".avatar-area")?.classList.add("is-speaking");
-          icon.textContent = "Ⅱ";
-          label.textContent = "Pause";
-          status.textContent = "Playing your introduction";
+      button.addEventListener("click", async () => {
+        if (!introAudio.paused && !introAudio.ended) {
+          introAudio.pause();
           return;
         }
-        if (speaking) {
-          window.speechSynthesis.pause();
-          paused = true;
-          document.querySelector(".avatar-area")?.classList.remove("is-speaking");
-          icon.textContent = "▶";
-          label.textContent = "Resume";
-          status.textContent = "Introduction paused";
-          return;
+        try {
+          await introAudio.play();
+        } catch (error) {
+          reset("Audio could not load. Please try again.");
+          console.error("Portfolio intro playback failed:", error);
         }
-
-        window.speechSynthesis.cancel();
-        utterance = new SpeechSynthesisUtterance(intro);
-        utterance.lang = "en-IN";
-        utterance.rate = 0.91;
-        utterance.pitch = 0.96;
-        utterance.volume = 1;
-        const voice = chooseVoice();
-        if (voice) utterance.voice = voice;
-
-        utterance.onstart = () => {
-          speaking = true;
-          paused = false;
-          document.querySelector(".avatar-area")?.classList.add("is-speaking");
-          icon.textContent = "Ⅱ";
-          label.textContent = "Pause";
-          status.textContent = "Playing your introduction";
-          button.setAttribute("aria-label", "Pause Ayaz's introduction");
-        };
-        utterance.onend = () => resetIntro("Introduction finished · Replay anytime");
-        utterance.onerror = () => resetIntro("Audio could not play. Please try again.");
-        window.speechSynthesis.speak(utterance);
       });
 
-      window.addEventListener("beforeunload", () => window.speechSynthesis.cancel());
+      introAudio.addEventListener("play", () => {
+        icon.textContent = "Ⅱ";
+        label.textContent = "Pause";
+        button.setAttribute("aria-label", "Pause Ayaz's introduction");
+        status.textContent = "Playing your recorded introduction";
+        document.querySelector(".avatar-area")?.classList.add("is-speaking");
+      });
+      introAudio.addEventListener("pause", () => {
+        if (!introAudio.ended) reset("Paused · tap Play to continue");
+      });
+      introAudio.addEventListener("ended", () => {
+        introAudio.currentTime = 0;
+        reset("Introduction finished · Replay anytime");
+      });
+      introAudio.addEventListener("error", () => {
+        reset("Audio link unavailable. Please refresh and try again.");
+      });
+      window.addEventListener("pagehide", () => introAudio.pause());
     })();
 
 </script>
