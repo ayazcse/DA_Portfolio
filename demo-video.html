@@ -2211,12 +2211,17 @@
     .demo-video-top { display:flex; align-items:center; gap:9px; padding:4px 5px 13px; color:var(--purple-light); font-size:.65rem; letter-spacing:.12em; font-weight:700; }
     .demo-live-dot { width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
     .demo-duration { margin-left:auto; color:var(--muted); letter-spacing:.05em; }
-    .demo-intro-video { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; background:#09090f; border-radius:17px; }
-    .demo-video-caption { display:flex; flex-direction:column; gap:3px; padding:13px 5px 3px; }
+    .demo-video-shell { width:min(100%,490px); padding:18px; border-radius:28px; background:linear-gradient(145deg,rgba(124,106,247,.20),rgba(15,15,24,.96) 48%,rgba(77,217,172,.12)); border:1px solid rgba(169,158,249,.35); box-shadow:0 28px 90px rgba(0,0,0,.45),0 0 65px rgba(124,106,247,.13); z-index:2; }
+    .demo-video-orbit { width:min(100%,350px); aspect-ratio:1; margin:4px auto 0; padding:9px; border-radius:50%; position:relative; background:conic-gradient(from 0deg,var(--purple),rgba(77,217,172,.95),rgba(124,106,247,.15),var(--purple)); box-shadow:0 0 30px rgba(124,106,247,.24),0 0 55px rgba(77,217,172,.10); animation:demoOrbit 12s linear infinite; }
+    .demo-video-orbit::before { content:""; position:absolute; inset:-9px; border:1px dashed rgba(77,217,172,.34); border-radius:50%; animation:demoOrbit 22s linear infinite reverse; pointer-events:none; }
+    .demo-intro-video { display:block; width:100%; height:100%; aspect-ratio:1; object-fit:cover; object-position:center 25%; background:#09090f; border:5px solid #10101a; border-radius:50%; box-shadow:inset 0 0 25px rgba(0,0,0,.3); }
+    .demo-video-caption { display:flex; flex-direction:column; gap:3px; text-align:center; padding:19px 5px 2px; }
     .demo-video-caption strong { font-family:"Syne",sans-serif; font-size:1rem; }
     .demo-video-caption span { color:var(--muted); font-size:.75rem; line-height:1.5; }
-    @media(max-width:900px) { .demo-video-area { min-height:440px; } .demo-video-shell { width:min(100%,430px); } }
-    @media(max-width:560px) { .demo-video-area { min-height:390px; } .demo-video-shell { width:100%; padding:10px; } .demo-intro-video { aspect-ratio:1/1; } }
+    .demo-video-shell.is-playing .demo-video-orbit { animation-duration:3.5s; box-shadow:0 0 38px rgba(77,217,172,.30),0 0 70px rgba(124,106,247,.22); }
+    @keyframes demoOrbit { to { transform:rotate(360deg); } }
+    @media(max-width:900px) { .demo-video-area { min-height:440px; } .demo-video-shell { width:min(100%,430px); } .demo-video-orbit { width:min(100%,310px); } }
+    @media(max-width:560px) { .demo-video-area { min-height:390px; } .demo-video-shell { width:100%; padding:12px; } .demo-video-orbit { width:min(100%,270px); } }
 
   </style>
 </head>
@@ -2361,10 +2366,10 @@
               <span>PERSONAL INTRO · VIDEO PREVIEW</span>
               <span class="demo-duration">35 SEC</span>
             </div>
-            <video class="demo-intro-video" controls playsinline preload="metadata" poster="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.jpeg?Expires=1798675200&Signature=dVHIVBiR18cqnKT8jeKty6bEK~VgGZ34ZF0-Jk7328udvi3UI0dCRyaCv64ZBnlm2i4WbWKce7hWc1gAvulNP9pFEclS~JxIvSxzje8MMWBKiMT4kBHdQ6HFZvBe6hipS6BauxzRUgiZ0zgUS67gYdFRAVp~x8Rkj4q0DI7OHTl0ItYa2ACe06e9PQOF5H0FOuLs59xvhgH~jPr3y6apW3yD1kFpKvlGZoQTBvynGwIFXmykp6aJ2-bQxNeiLivK2VZXUpHSME2t5Tj64qmFdwuqC8XX-v743vbmTiskdWduvBgCoiOcAqxctC5sKdn0yAtLxlkHPfLp5f6BHZZLeg__&Key-Pair-Id=K3H8X2ML80PLF9">
+            <div class="demo-video-orbit"><video id="demoIntroVideo" class="demo-intro-video" controls playsinline muted autoplay preload="auto" poster="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.jpeg?Expires=1798675200&Signature=dVHIVBiR18cqnKT8jeKty6bEK~VgGZ34ZF0-Jk7328udvi3UI0dCRyaCv64ZBnlm2i4WbWKce7hWc1gAvulNP9pFEclS~JxIvSxzje8MMWBKiMT4kBHdQ6HFZvBe6hipS6BauxzRUgiZ0zgUS67gYdFRAVp~x8Rkj4q0DI7OHTl0ItYa2ACe06e9PQOF5H0FOuLs59xvhgH~jPr3y6apW3yD1kFpKvlGZoQTBvynGwIFXmykp6aJ2-bQxNeiLivK2VZXUpHSME2t5Tj64qmFdwuqC8XX-v743vbmTiskdWduvBgCoiOcAqxctC5sKdn0yAtLxlkHPfLp5f6BHZZLeg__&Key-Pair-Id=K3H8X2ML80PLF9">
               <source src="https://files2.heygen.ai/aws_pacific/avatar_tmp/a1b5d86356ef42b38ee1d6f9ac1042b3/96b205f68b1b0fa44d1368db79c3f3c4.mp4?Expires=1798675200&Signature=MOSHXGc6bzRcgqAd5lLavRyNVLaxXbEahLE0Qa-V1T4fBMIvzJ42CDyRv0BVRtEb1T2mCAXPtJlpdMUUdPa-LVIm5WrBHNUYHKYNotS3I8~MnZ6J7LSDAnvxaqTw8~yj6udVHVMULhRwh0xs7lkpKOF4JPcmQZaJPASgOiiLoZxDqrxmYSy8LEsIXxj2RCKRr2wvSDSbDSeNBLpOJCiJUKzSqdxrMuykJKyVyGfW3ez8DMyip1SqybxZWlsW-mE8LegeBK8IKZIXSkMUQaFjlsYxx2GFkHU9c3QMH5qjYFDAhiqCD8JU~KUAdo7SKtTuHvL4ghShVP4OjG3ifYFBzw__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
               Your browser does not support HTML video.
-            </video>
+            </video></div>
             <div class="demo-video-caption">
               <strong>Meet Ayaz Alam</strong>
               <span>A short introduction to skills, projects and how I can add value to a team.</span>
@@ -3969,94 +3974,66 @@
     })();
 
     /* ---------------------------------------------
-       SPOKEN PORTFOLIO INTRO
-       Uses the browser's built-in speech voice; starts only
-       after the visitor presses Play (no surprise autoplay).
+       VIDEO INTRO — shared by the Play intro button
+       Autoplay is muted because browsers block audible autoplay.
     --------------------------------------------- */
     (() => {
+      const video = document.getElementById("demoIntroVideo");
       const button = document.getElementById("voiceIntroButton");
       const icon = document.getElementById("voiceIntroIcon");
       const label = document.getElementById("voiceIntroLabel");
       const status = document.getElementById("voiceIntroStatus");
-      if (!button || !("speechSynthesis" in window)) {
-        if (button) {
-          button.disabled = true;
-          button.title = "Audio introduction is not supported in this browser.";
-          status.textContent = "Audio intro is not supported in this browser";
-        }
-        return;
-      }
+      const shell = document.querySelector(".demo-video-shell");
+      if (!video || !button) return;
 
-      const intro = "Hi, I'm Ayaz Alam, a Computer Science graduate and an aspiring Data Analyst. I have over two years of hands-on practice in analytics through internships and practical projects. I work with Python, SQL, Power BI, Excel and PostgreSQL to clean data, build dashboards and create useful reports. My projects include SupplyIQ, where I explored supply chain risk and demand forecasting, and MaintainIQ, focused on predictive maintenance. I can help your team reduce manual reporting, improve data quality and turn business data into clear decisions. I learn quickly, solve problems step by step and take ownership of my work. If you are looking for someone who can turn data into practical business value, I would love to contribute. Thank you for visiting my portfolio.";
-      let speaking = false;
-      let paused = false;
-      let utterance = null;
-
-      function chooseVoice() {
-        const voices = window.speechSynthesis.getVoices();
-        return voices.find(v => /^en-IN$/i.test(v.lang) && /female|zira|heera|priya|neerja/i.test(v.name))
-          || voices.find(v => /^en-IN$/i.test(v.lang))
-          || voices.find(v => /^en-GB$/i.test(v.lang) && /female|libby|sonia/i.test(v.name))
-          || voices.find(v => /^en-US$/i.test(v.lang) && /female|aria|jenny|samantha/i.test(v.name))
-          || voices.find(v => /^en/i.test(v.lang))
-          || null;
-      }
-
-      function resetIntro(message) {
-        speaking = false;
-        paused = false;
-        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
-        utterance = null;
+      const setPlaying = () => {
+        shell?.classList.add("is-playing");
+        icon.textContent = "Ⅱ";
+        label.textContent = "Pause intro";
+        status.textContent = "Playing your video introduction";
+        document.querySelector(".avatar-area")?.classList.add("is-speaking");
+      };
+      const setPaused = () => {
+        shell?.classList.remove("is-playing");
         icon.textContent = "▶";
         label.textContent = "Play intro";
-        button.setAttribute("aria-label", "Play Ayaz's introduction");
-        status.textContent = message || "A short, 25-second introduction";
-      }
-
-      button.addEventListener("click", () => {
-        if (paused) {
-          window.speechSynthesis.resume();
-          paused = false;
-          document.querySelector(".avatar-area")?.classList.add("is-speaking");
-          icon.textContent = "Ⅱ";
-          label.textContent = "Pause";
-          status.textContent = "Playing your introduction";
-          return;
+        status.textContent = "Video paused · Click to continue";
+        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
+      };
+      button.addEventListener("click", async () => {
+        if (video.paused) {
+          try {
+            video.muted = false;
+            await video.play();
+          } catch (error) {
+            video.muted = true;
+            try { await video.play(); } catch (_) {
+              status.textContent = "Please use the video play control.";
+            }
+          }
+        } else {
+          video.pause();
         }
-        if (speaking) {
-          window.speechSynthesis.pause();
-          paused = true;
-          document.querySelector(".avatar-area")?.classList.remove("is-speaking");
-          icon.textContent = "▶";
-          label.textContent = "Resume";
-          status.textContent = "Introduction paused";
-          return;
-        }
-
-        window.speechSynthesis.cancel();
-        utterance = new SpeechSynthesisUtterance(intro);
-        utterance.lang = "en-IN";
-        utterance.rate = 0.91;
-        utterance.pitch = 0.96;
-        utterance.volume = 1;
-        const voice = chooseVoice();
-        if (voice) utterance.voice = voice;
-
-        utterance.onstart = () => {
-          speaking = true;
-          paused = false;
-          document.querySelector(".avatar-area")?.classList.add("is-speaking");
-          icon.textContent = "Ⅱ";
-          label.textContent = "Pause";
-          status.textContent = "Playing your introduction";
-          button.setAttribute("aria-label", "Pause Ayaz's introduction");
-        };
-        utterance.onend = () => resetIntro("Introduction finished · Replay anytime");
-        utterance.onerror = () => resetIntro("Audio could not play. Please try again.");
-        window.speechSynthesis.speak(utterance);
       });
-
-      window.addEventListener("beforeunload", () => window.speechSynthesis.cancel());
+      video.addEventListener("play", setPlaying);
+      video.addEventListener("pause", setPaused);
+      video.addEventListener("ended", () => {
+        shell?.classList.remove("is-playing");
+        icon.textContent = "↻";
+        label.textContent = "Replay intro";
+        status.textContent = "Introduction finished · Replay anytime";
+        document.querySelector(".avatar-area")?.classList.remove("is-speaking");
+      });
+      video.addEventListener("volumechange", () => {
+        if (!video.muted && video.volume > 0) status.textContent = "Sound on · Enjoy the introduction";
+      });
+      video.muted = true;
+      const attemptAutoplay = video.play();
+      if (attemptAutoplay && typeof attemptAutoplay.catch === "function") {
+        attemptAutoplay.catch(() => {
+          status.textContent = "Click Play intro to watch the video";
+        });
+      }
     })();
 
 </script>
