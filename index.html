@@ -2220,6 +2220,46 @@
     /* Keep the video in the original avatar position on every screen size. */
 
 
+
+    /* Recruiter-first refinement: clearer hierarchy, calmer reading rhythm. */
+    .hero { padding-top:124px; padding-bottom:58px; }
+    .hero-layout { gap:clamp(2.5rem,5vw,4.5rem); }
+    .hero-subtitle { max-width:560px; font-size:1rem; line-height:1.78; }
+    .hero-actions { margin-top:.15rem; margin-bottom:1.65rem; }
+    .trust-strip { padding-top:.25rem; padding-bottom:3.25rem; gap:.85rem; }
+    .trust-item { min-height:106px; display:flex; flex-direction:column; justify-content:center; }
+    .trust-number { font-size:clamp(1.25rem,2vw,1.55rem); letter-spacing:-.035em; }
+    .trust-label { line-height:1.5; letter-spacing:.055em; }
+    section.content-section { padding-top:5.25rem; padding-bottom:5.25rem; }
+    .section-head { max-width:760px; margin-bottom:2.35rem; }
+    .section-intro { line-height:1.75; }
+    .project-card,.experience-card,.skill-card,.credential { scroll-margin-top:100px; }
+    .project-card { padding:clamp(1.25rem,2.3vw,1.8rem); }
+    .project-title,.role { line-height:1.25; }
+    .project-desc,.bullet-list { line-height:1.72; }
+    .project-links a,.small-link,.credential-link { text-underline-offset:3px; }
+    a:focus-visible,button:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+    @media(max-width:850px) {
+      .hero { padding-top:108px; }
+      .hero-layout { gap:1.8rem; }
+      .hero-subtitle { max-width:620px; }
+      .avatar-area { min-height:390px; }
+      .trust-strip { padding-bottom:2.5rem; }
+      section.content-section { padding-top:4.25rem; padding-bottom:4.25rem; }
+    }
+    @media(max-width:560px) {
+      .hero { padding-top:90px; padding-bottom:42px; }
+      .hero-kicker { margin-bottom:1.1rem; }
+      h1 { margin-bottom:1.1rem; }
+      .hero-subtitle { margin-bottom:1.45rem; }
+      .hero-actions { gap:.65rem; }
+      .trust-item { min-height:92px; padding:.9rem; }
+      .trust-number { font-size:1.2rem; }
+      .trust-label { font-size:.62rem; }
+      section.content-section { padding-top:3.6rem; padding-bottom:3.6rem; }
+      .section-head { margin-bottom:1.8rem; }
+    }
+
   </style>
 </head>
 
@@ -2247,10 +2287,10 @@
       </div>
 
       <ul class="nav-links">
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#certifications">Credentials</a></li>
       </ul>
 
@@ -2287,24 +2327,10 @@
           </h1>
 
           <p class="hero-subtitle">
-            I'm <strong>Ayaz Alam</strong>, an early-career Data Analyst with
-            <strong>2+ years of hands-on analytics experience through internships and independent projects</strong>.
-            I use SQL, Python, Power BI, Excel and PostgreSQL to build reliable data workflows,
-            develop KPI dashboards and translate complex datasets into business insights.
+            I'm <strong>Ayaz Alam</strong>, a Data Analyst with
+            <strong>2+ years of hands-on analytics experience across internships and independent projects</strong>.
+            I turn data into clear business insights using SQL, Python, Power BI, Excel and PostgreSQL.
           </p>
-
-          <div class="voice-intro reveal" id="voiceIntro">
-            <div class="voice-intro-mark" aria-hidden="true">♫</div>
-            <div class="voice-intro-copy">
-              <span class="voice-intro-eyebrow">A quick hello</span>
-              <strong>Hear my introduction</strong>
-              <span class="voice-intro-note" id="voiceIntroStatus" aria-live="polite">Tap to watch my 35-second video introduction</span>
-            </div>
-            <button class="voice-intro-button" id="voiceIntroButton" type="button" aria-label="Play Ayaz's introduction">
-              <span id="voiceIntroIcon" aria-hidden="true">▶</span>
-              <span id="voiceIntroLabel">Play intro</span>
-            </button>
-          </div>
 
           <div class="hero-actions">
 
@@ -2356,13 +2382,10 @@
 
         <!-- RIGHT / AVATAR -->
 
-        <div class="avatar-area reveal portfolio-video-area">
+        <div class="avatar-area reveal">
           <canvas class="data-orbit-canvas" id="dataOrbit" aria-hidden="true"></canvas>
           <div class="avatar-ring portfolio-avatar-ring">
             <img src="ayaz-alam.png" alt="Ayaz Alam" class="avatar-img portfolio-static-avatar">
-            <video id="portfolioIntroVideo" class="avatar-img portfolio-intro-video" playsinline webkit-playsinline preload="metadata">
-              <source src="https://files2.heygen.ai/blackbox/a1b5d86356ef42b38ee1d6f9ac1042b3/01530de8db384caea38110a79f807331.mp4?Expires=1798126774&Signature=OiWhfmNwqRG8HIGXaLua7JKTC-y1DEDcc8Q6x0EjcML3-98ojs26~MzWfB~y7FUcbrCLRhAHVXTzC5YDnJCgCYtnjXu7mhkYSaZtvqDzI2e2xFjC4gahpbPyQugKZ95fgounBjKpikRy34wj7txYNiYWOrVywFGerDA73XHN8IgGFb0z7rNGHRvZdDAUiREw~grfaF1EYGS1-JVvqy9eg0ZkaqTqfZNamE-eguZXh9x-sFMe1LV8E5VvRufYcbnK~~l-7przQ-PK~UnSHEemoWNJV9qXrKZOvP2zu44US635GaRDffjAu8edUYqzZ~HpTO89h2D70orDmjuH0HK8lQ__&Key-Pair-Id=K3H8X2ML80PLF9" type="video/mp4">
-            </video>
           </div>
           <div class="orbit-dot"></div>
           <div class="floating-card fc-one"><div class="fc-icon">⌘</div><div><div class="fc-title">Core Query</div><div class="fc-value">SQL + PostgreSQL</div></div></div>
@@ -2389,82 +2412,6 @@
 
     <hr class="divider">
 
-
-    <!-- =====================================================
-         EXPERIENCE
-    ====================================================== -->
-
-    <section class="content-section" id="experience">
-
-      <div class="section-head reveal">
-        <div class="section-label">Work Experience</div>
-        <h2>Practical experience.<br>Measurable outcomes.</h2>
-        <p class="section-intro">
-          Three analytics internships spanning large-scale data analysis, Power BI modelling,
-          machine-learning workflows, data quality and executive reporting.
-        </p>
-      </div>
-
-      <div class="experience-grid">
-
-        <article class="experience-card reveal">
-          <div class="experience-top">
-            <div><div class="role">Data Analytics Intern</div><div class="company">VirtualWorks · Remote</div></div>
-            <div class="date">Nov 2026 – Present</div>
-          </div>
-          <div class="experience-stats">
-            <div class="experience-stat"><strong>2.4M+</strong><span>records analysed</span></div>
-            <div class="experience-stat"><strong>18+</strong><span>data sources</span></div>
-            <div class="experience-stat"><strong>12</strong><span>business KPIs</span></div>
-          </div>
-          <ul class="bullet-list">
-            <li>Integrated and analysed 2.4M+ records across 18+ operational sources using Python, SQL and PostgreSQL.</li>
-            <li>Investigated a simulated ₹32L quarterly revenue variance through transaction-level analysis and root-cause checks.</li>
-            <li>Built a 14-check data-quality framework and automated ETL workflows; developed executive Power BI reporting with DAX and AI-assisted analytical prototypes.</li>
-          </ul>
-          <div class="experience-tools"><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>Power BI</span><span>DAX</span><span>AWS</span></div>
-        </article>
-
-        <article class="experience-card reveal">
-          <div class="experience-top">
-            <div><div class="role">Power BI Dashboard Intern</div><div class="company">YuvaIntern · Remote</div></div>
-            <div class="date">Jan 2026 – Mar 2026</div>
-          </div>
-          <div class="experience-stats">
-            <div class="experience-stat"><strong>8</strong><span>dashboards</span></div>
-            <div class="experience-stat"><strong>35+</strong><span>DAX measures</span></div>
-            <div class="experience-stat"><strong>500K+</strong><span>records transformed</span></div>
-          </div>
-          <ul class="bullet-list">
-            <li>Developed 8 interactive dashboards across Sales, Finance, Inventory and Customer Analytics.</li>
-            <li>Designed star-schema models spanning 12+ tables and authored 35+ DAX measures for reusable KPI reporting.</li>
-            <li>Transformed 500K+ transactional records using Power Query, SQL and Python, supporting consistent reporting across business functions.</li>
-          </ul>
-          <div class="experience-tools"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Excel</span></div>
-        </article>
-
-        <article class="experience-card reveal">
-          <div class="experience-top">
-            <div><div class="role">Data Science Intern</div><div class="company">Celebal Technologies · Remote</div></div>
-            <div class="date">May 2025 – Jul 2025</div>
-          </div>
-          <div class="experience-stats">
-            <div class="experience-stat"><strong>850K+</strong><span>records processed</span></div>
-            <div class="experience-stat"><strong>12+</strong><span>features engineered</span></div>
-            <div class="experience-stat"><strong>4</strong><span>ML models evaluated</span></div>
-          </div>
-          <ul class="bullet-list">
-            <li>Processed 850K+ records with Python, Pandas, NumPy and SQL for exploratory analysis and data preparation.</li>
-            <li>Engineered 12+ predictive features and evaluated four models for customer-churn and demand-forecasting use cases.</li>
-            <li>Applied cross-validation, hyperparameter tuning and SHAP explainability; built FastAPI inference endpoints and Streamlit demonstrations.</li>
-          </ul>
-          <div class="experience-tools"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>Streamlit</span></div>
-        </article>
-
-      </div>
-    </section>
-
-    <hr class="divider">
 
     <section class="content-section" id="projects">
 
@@ -3248,6 +3195,82 @@
 
     <hr class="divider">
 
+    <!-- =====================================================
+         EXPERIENCE
+    ====================================================== -->
+
+    <section class="content-section" id="experience">
+
+      <div class="section-head reveal">
+        <div class="section-label">Work Experience</div>
+        <h2>Practical experience.<br>Measurable outcomes.</h2>
+        <p class="section-intro">
+          Three analytics internships spanning large-scale data analysis, Power BI modelling,
+          machine-learning workflows, data quality and executive reporting.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><div class="role">Data Analytics Intern</div><div class="company">VirtualWorks · Remote</div></div>
+            <div class="date">Nov 2026 – Present</div>
+          </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>2.4M+</strong><span>records analysed</span></div>
+            <div class="experience-stat"><strong>18+</strong><span>data sources</span></div>
+            <div class="experience-stat"><strong>12</strong><span>business KPIs</span></div>
+          </div>
+          <ul class="bullet-list">
+            <li>Integrated and analysed 2.4M+ records across 18+ operational sources using Python, SQL and PostgreSQL.</li>
+            <li>Investigated a simulated ₹32L quarterly revenue variance through transaction-level analysis and root-cause checks.</li>
+            <li>Built a 14-check data-quality framework and automated ETL workflows; developed executive Power BI reporting with DAX and AI-assisted analytical prototypes.</li>
+          </ul>
+          <div class="experience-tools"><span>Python</span><span>SQL</span><span>PostgreSQL</span><span>Power BI</span><span>DAX</span><span>AWS</span></div>
+        </article>
+
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><div class="role">Power BI Dashboard Intern</div><div class="company">YuvaIntern · Remote</div></div>
+            <div class="date">Jan 2026 – Mar 2026</div>
+          </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>8</strong><span>dashboards</span></div>
+            <div class="experience-stat"><strong>35+</strong><span>DAX measures</span></div>
+            <div class="experience-stat"><strong>500K+</strong><span>records transformed</span></div>
+          </div>
+          <ul class="bullet-list">
+            <li>Developed 8 interactive dashboards across Sales, Finance, Inventory and Customer Analytics.</li>
+            <li>Designed star-schema models spanning 12+ tables and authored 35+ DAX measures for reusable KPI reporting.</li>
+            <li>Transformed 500K+ transactional records using Power Query, SQL and Python, supporting consistent reporting across business functions.</li>
+          </ul>
+          <div class="experience-tools"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Python</span><span>Excel</span></div>
+        </article>
+
+        <article class="experience-card reveal">
+          <div class="experience-top">
+            <div><div class="role">Data Science Intern</div><div class="company">Celebal Technologies · Remote</div></div>
+            <div class="date">May 2025 – Jul 2025</div>
+          </div>
+          <div class="experience-stats">
+            <div class="experience-stat"><strong>850K+</strong><span>records processed</span></div>
+            <div class="experience-stat"><strong>12+</strong><span>features engineered</span></div>
+            <div class="experience-stat"><strong>4</strong><span>ML models evaluated</span></div>
+          </div>
+          <ul class="bullet-list">
+            <li>Processed 850K+ records with Python, Pandas, NumPy and SQL for exploratory analysis and data preparation.</li>
+            <li>Engineered 12+ predictive features and evaluated four models for customer-churn and demand-forecasting use cases.</li>
+            <li>Applied cross-validation, hyperparameter tuning and SHAP explainability; built FastAPI inference endpoints and Streamlit demonstrations.</li>
+          </ul>
+          <div class="experience-tools"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>Streamlit</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <hr class="divider">
+
     <section class="content-section" id="education">
 
       <div class="section-head reveal">
@@ -3963,135 +3986,6 @@
       draw();
     })();
 
-    /* ---------------------------------------------
-       PORTFOLIO VIDEO INTRO
-       Mobile scrolls to the original portrait; video replaces it in place.
-    --------------------------------------------- */
-    (() => {
-      const video = document.getElementById("portfolioIntroVideo");
-      const button = document.getElementById("voiceIntroButton");
-      const icon = document.getElementById("voiceIntroIcon");
-      const label = document.getElementById("voiceIntroLabel");
-      const status = document.getElementById("voiceIntroStatus");
-      const avatar = document.querySelector(".portfolio-video-area");
-      if (!video || !button || !icon || !label || !status || !avatar) return;
-
-      const isMobile = () => window.matchMedia("(max-width: 850px)").matches;
-      const showPlaying = () => {
-        avatar.classList.add("is-speaking");
-        icon.textContent = "Ⅱ";
-        label.textContent = "Pause intro";
-        button.setAttribute("aria-label", "Pause Ayaz's video introduction");
-        status.textContent = "Playing your video introduction";
-      };
-      const showPortrait = (message) => {
-        avatar.classList.remove("is-speaking");
-        icon.textContent = "▶";
-        label.textContent = video.currentTime > 0 && !video.ended ? "Resume intro" : "Play intro";
-        button.setAttribute("aria-label", "Play Ayaz's video introduction");
-        status.textContent = message || "Tap to watch my video introduction";
-      };
-
-      button.addEventListener("click", async () => {
-        if (!video.paused && !video.ended) {
-          video.pause();
-          return;
-        }
-        if (isMobile()) {
-          avatar.scrollIntoView({ behavior: "smooth", block: "center" });
-          // Let the page reach the portrait before starting the transition.
-          await new Promise(resolve => setTimeout(resolve, 420));
-        }
-        try {
-          if (video.ended) video.currentTime = 0;
-          await video.play();
-          showPlaying();
-        } catch (error) {
-          showPortrait("Video could not load. Please refresh and try again.");
-          console.error("Portfolio video playback failed:", error);
-        }
-      });
-
-      video.addEventListener("play", showPlaying);
-      video.addEventListener("pause", () => {
-        if (!video.ended) showPortrait("Paused · tap Resume to continue from here");
-      });
-      video.addEventListener("ended", () => {
-        video.currentTime = 0;
-        showPortrait("Introduction finished · Replay anytime");
-      });
-      video.addEventListener("error", () => {
-        showPortrait("Video link unavailable. Please refresh and try again.");
-      });
-    })();
-
-
-    /* ---------------------------------------------
-       SUBTLE INTERFACE SOUNDS
-       Soft hover tick, tactile click, and a brighter
-       navigation/open chime. Starts only after a user gesture.
-    --------------------------------------------- */
-    (() => {
-      let audioContext = null;
-      let soundReady = false;
-      const interactive = 'a, button, [role="button"], .skill-card, .project-card, .credential, .floating-card, .contact-chip';
-
-      function unlockAudio() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioContext) audioContext = new AudioContextClass();
-        if (audioContext.state === "suspended") audioContext.resume();
-        soundReady = true;
-      }
-
-      function tone(frequency, duration, volume, type, endFrequency) {
-        if (!soundReady || !audioContext) return;
-        const now = audioContext.currentTime;
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        oscillator.type = type || "sine";
-        oscillator.frequency.setValueAtTime(frequency, now);
-        if (endFrequency) {
-          oscillator.frequency.exponentialRampToValueAtTime(endFrequency, now + duration);
-        }
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.008);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-        oscillator.start(now);
-        oscillator.stop(now + duration + 0.015);
-      }
-
-      function playUiSound(kind) {
-        if (kind === "hover") {
-          tone(720, 0.045, 0.018, "sine", 900);
-        } else if (kind === "click") {
-          tone(460, 0.075, 0.035, "triangle", 320);
-        } else if (kind === "open") {
-          tone(520, 0.07, 0.026, "sine", 760);
-          window.setTimeout(() => tone(780, 0.09, 0.018, "sine", 980), 55);
-        }
-      }
-
-      document.addEventListener("pointerdown", unlockAudio, { capture: true, passive: true, once: true });
-      document.addEventListener("keydown", unlockAudio, { capture: true, once: true });
-
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        document.addEventListener("pointerover", (event) => {
-          const target = event.target.closest(interactive);
-          if (!target || target.contains(event.relatedTarget)) return;
-          playUiSound("hover");
-        }, { passive: true });
-      }
-
-      document.addEventListener("click", (event) => {
-        const target = event.target.closest(interactive);
-        if (!target) return;
-        const opensSection = target.matches('a[href^="#"]');
-        playUiSound(opensSection ? "open" : "click");
-      }, true);
-    })();
 
 </script>
 
