@@ -1,5 +1,8 @@
 # Ayaz Alam — Data Analyst & Business Intelligence Portfolio
 
+**Live portfolio website:** https://ayazcse.github.io/DA_Portfolio/  
+**Source repository:** https://github.com/ayazcse/DA_Portfolio
+
 Early-career Data Analyst focused on SQL, Python, Power BI, Excel, PostgreSQL and business-oriented analytics. This repository contains the source for my multi-page portfolio website and links to independent analytics projects.
 
 **Career focus:** Junior Data Analyst · BI Analyst · Reporting Analyst · Operations Analyst  
